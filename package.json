@@ -12,6 +12,14 @@
   "publishConfig": {
     "access": "public"
   },
+  "files": [
+    "assets/",
+    "client/",
+    "languages/",
+    "public/",
+    "README.md",
+    "LICENSE"
+  ],
   "homepage": "https://github.com/SharkyRawr/peertube-theme-lunacode-98",
   "author": "lunacode",
   "bugs": "https://github.com/SharkyRawr/peertube-theme-lunacode-98/issues",
