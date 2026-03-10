@@ -68,6 +68,8 @@ body.pt98-theme .modal-content,
 body.pt98-theme .notification,
 body.pt98-theme .alert,
 body.pt98-theme .video-miniature,
+body.pt98-theme my-video-miniature,
+body.pt98-theme my-video-miniature .video-miniature,
 body.pt98-theme .video-description,
 body.pt98-theme .channel-information,
 body.pt98-theme .comment,
@@ -177,6 +179,7 @@ body.pt98-theme input[type="radio"] {
 }
 
 body.pt98-theme .left-menu,
+body.pt98-theme my-left-menu,
 body.pt98-theme .menu-column,
 body.pt98-theme .sub-menu {
   background: var(--pt98-panel) !important;
@@ -281,4 +284,21 @@ body.pt98-theme .top-menu a:hover {
   background: #000080 !important;
   color: #fff !important;
   text-decoration: none !important;
+}
+
+/* Video thumbnail hover - Win98 selected icon look */
+body.pt98-theme my-video-miniature:hover,
+body.pt98-theme .video-miniature:hover {
+  outline: 1px dotted #000 !important;
+}
+
+body.pt98-theme my-video-miniature:hover .video-miniature-information,
+body.pt98-theme .video-miniature:hover .video-miniature-information {
+  background: #000080 !important;
+  color: #fff !important;
+}
+
+body.pt98-theme my-video-miniature:hover .video-miniature-information a,
+body.pt98-theme .video-miniature:hover .video-miniature-information a {
+  color: #fff !important;
 }
