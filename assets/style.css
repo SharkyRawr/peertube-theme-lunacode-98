@@ -199,8 +199,7 @@ body.pt98-theme .nav-link.active {
   color: #000 !important;
 }
 
-body.pt98-theme .title-bar,
-body.pt98-theme .modal-header {
+body.pt98-theme .title-bar {
   background: linear-gradient(
     90deg,
     var(--pt98-title-bg-start) 0%,
