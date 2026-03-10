@@ -134,6 +134,7 @@ body.pt98-theme [role="button"] {
     inset 1px 1px #fff,
     inset -2px -2px var(--pt98-panel-dark),
     inset 2px 2px var(--pt98-panel-light) !important;
+  cursor: default !important;
 }
 
 body.pt98-theme .btn:active,
@@ -245,7 +246,7 @@ body.pt98-theme ::-webkit-scrollbar {
 
 body.pt98-theme ::-webkit-scrollbar-track {
   background-color: var(--pt98-panel);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Crect width='1' height='1' x='0' y='0' fill='%23ffffff'/%3E%3Crect width='1' height='1' x='1' y='1' fill='%23ffffff'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Crect width='1' height='1' x='0' y='0' fill='%23ffffff'/%3E%3Crect width='1' height='1' x='1' y='1' fill='%23c0c0c0'/%3E%3C/svg%3E");
   background-repeat: repeat;
 }
 
@@ -440,12 +441,6 @@ body.pt98-theme hr {
   border-top: 1px solid var(--pt98-panel-dark);
   border-bottom: 1px solid #fff;
   margin: 4px 0;
-}
-
-/* Win98 default cursor on buttons */
-body.pt98-theme .btn,
-body.pt98-theme button {
-  cursor: default !important;
 }
 
 /* Muted text */
