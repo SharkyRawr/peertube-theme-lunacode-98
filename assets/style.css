@@ -448,3 +448,48 @@ body.pt98-theme small,
 body.pt98-theme .small {
   color: #555 !important;
 }
+
+/* Win98 focus — dotted outline, no browser default glow */
+body.pt98-theme :focus-visible {
+  outline: 1px dotted #000 !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Badges */
+body.pt98-theme .badge {
+  border-radius: 0 !important;
+  font-family: "MS Sans Serif", Tahoma, sans-serif;
+  font-size: 11px !important;
+  background: #000080 !important;
+  color: #fff !important;
+  padding: 1px 4px;
+}
+
+/* Alert variant accents */
+body.pt98-theme .alert-danger {
+  border-left: 3px solid #cc0000 !important;
+}
+
+body.pt98-theme .alert-success {
+  border-left: 3px solid #008000 !important;
+}
+
+body.pt98-theme .alert-warning {
+  border-left: 3px solid #cc8800 !important;
+}
+
+body.pt98-theme .alert-info {
+  border-left: 3px solid #000080 !important;
+}
+
+/* Win98 has no spinner — suppress and use wait cursor on loading states */
+body.pt98-theme .spinner-border,
+body.pt98-theme .spinner-grow {
+  display: none !important;
+}
+
+body.pt98-theme [aria-busy="true"],
+body.pt98-theme .loading {
+  cursor: wait !important;
+}
