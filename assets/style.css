@@ -37,6 +37,7 @@ body.pt98-theme a:visited {
 
 body.pt98-theme #header,
 body.pt98-theme header,
+body.pt98-theme my-header,
 body.pt98-theme .top-menu,
 body.pt98-theme .navbar,
 body.pt98-theme .instance-header {
@@ -256,4 +257,28 @@ body.pt98-theme ::-webkit-scrollbar-thumb {
 body.pt98-theme [class*="text-muted"],
 body.pt98-theme .text-muted {
   color: #555 !important;
+}
+
+/* Search bar */
+body.pt98-theme my-search-bar input,
+body.pt98-theme .search-bar input,
+body.pt98-theme input[type="search"] {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  color: #000 !important;
+  box-shadow:
+    inset -1px -1px #fff,
+    inset 1px 1px #808080,
+    inset -2px -2px #dfdfdf,
+    inset 2px 2px #0a0a0a !important;
+}
+
+/* Nav link hover - Win98 blue selection */
+body.pt98-theme .navbar .nav-link:hover,
+body.pt98-theme my-header .nav-link:hover,
+body.pt98-theme .top-menu a:hover {
+  background: #000080 !important;
+  color: #fff !important;
+  text-decoration: none;
 }
