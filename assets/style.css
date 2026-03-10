@@ -302,3 +302,72 @@ body.pt98-theme my-video-miniature:hover .video-miniature-information a,
 body.pt98-theme .video-miniature:hover .video-miniature-information a {
   color: #fff !important;
 }
+
+/* Dropdown menus — Win98 popup menu style */
+body.pt98-theme .dropdown-menu {
+  background: var(--pt98-panel) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow:
+    inset -1px -1px var(--pt98-panel-deep),
+    inset 1px 1px #fff,
+    inset -2px -2px var(--pt98-panel-dark),
+    inset 2px 2px var(--pt98-panel-light) !important;
+  padding: 2px !important;
+}
+
+body.pt98-theme .dropdown-menu .dropdown-item {
+  border-radius: 0 !important;
+  font-family: "MS Sans Serif", Tahoma, sans-serif;
+  font-size: 13px;
+  padding: 3px 20px 3px 24px;
+  color: #000 !important;
+}
+
+body.pt98-theme .dropdown-menu .dropdown-item:hover,
+body.pt98-theme .dropdown-menu .dropdown-item:focus {
+  background: #000080 !important;
+  color: #fff !important;
+}
+
+body.pt98-theme .dropdown-menu .dropdown-divider {
+  border-top: 1px solid var(--pt98-panel-dark);
+  border-bottom: 1px solid #fff;
+  margin: 2px 0;
+}
+
+/* Modal window chrome */
+body.pt98-theme .modal-content {
+  border-radius: 0 !important;
+  border: 0 !important;
+  box-shadow:
+    inset -1px -1px var(--pt98-panel-deep),
+    inset 1px 1px #fff,
+    inset -2px -2px var(--pt98-panel-dark),
+    inset 2px 2px var(--pt98-panel-light) !important;
+}
+
+body.pt98-theme .modal-header {
+  background: linear-gradient(90deg, #000080 0%, #1084d0 100%) !important;
+  color: #fff !important;
+  border-radius: 0 !important;
+  border-bottom: 0 !important;
+  padding: 3px 4px !important;
+}
+
+body.pt98-theme .modal-header .btn-close {
+  filter: invert(1);
+  background: var(--pt98-panel);
+  box-shadow:
+    inset -1px -1px var(--pt98-panel-deep),
+    inset 1px 1px #fff,
+    inset -2px -2px var(--pt98-panel-dark),
+    inset 2px 2px var(--pt98-panel-light) !important;
+  border-radius: 0 !important;
+  opacity: 1;
+}
+
+body.pt98-theme .modal-footer {
+  border-top: 1px solid var(--pt98-panel-dark);
+  background: var(--pt98-panel);
+}
