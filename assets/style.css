@@ -348,7 +348,7 @@ body.pt98-theme .modal-content {
 }
 
 body.pt98-theme .modal-header {
-  background: linear-gradient(90deg, #000080 0%, #1084d0 100%) !important;
+  background: linear-gradient(90deg, var(--pt98-title-bg-start) 0%, var(--pt98-title-bg-end) 100%) !important;
   color: #fff !important;
   border-radius: 0 !important;
   border-bottom: 0 !important;
