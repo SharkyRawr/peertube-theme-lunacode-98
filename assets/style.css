@@ -269,9 +269,9 @@ body.pt98-theme input[type="search"] {
   color: #000 !important;
   box-shadow:
     inset -1px -1px #fff,
-    inset 1px 1px #808080,
-    inset -2px -2px #dfdfdf,
-    inset 2px 2px #0a0a0a !important;
+    inset 1px 1px var(--pt98-panel-dark),
+    inset -2px -2px var(--pt98-panel-light),
+    inset 2px 2px var(--pt98-panel-deep) !important;
 }
 
 /* Nav link hover - Win98 blue selection */
@@ -280,5 +280,5 @@ body.pt98-theme my-header .nav-link:hover,
 body.pt98-theme .top-menu a:hover {
   background: #000080 !important;
   color: #fff !important;
-  text-decoration: none;
+  text-decoration: none !important;
 }
