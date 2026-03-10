@@ -319,8 +319,8 @@ body.pt98-theme .dropdown-menu {
 body.pt98-theme .dropdown-menu .dropdown-item {
   border-radius: 0 !important;
   font-family: "MS Sans Serif", Tahoma, sans-serif;
-  font-size: 13px;
-  padding: 3px 20px 3px 24px;
+  font-size: 13px !important;
+  padding: 3px 20px 3px 24px !important;
   color: #000 !important;
 }
 
@@ -356,18 +356,18 @@ body.pt98-theme .modal-header {
 }
 
 body.pt98-theme .modal-header .btn-close {
-  filter: invert(1);
-  background: var(--pt98-panel);
+  filter: invert(1) !important;
+  background: var(--pt98-panel) !important;
   box-shadow:
     inset -1px -1px var(--pt98-panel-deep),
     inset 1px 1px #fff,
     inset -2px -2px var(--pt98-panel-dark),
     inset 2px 2px var(--pt98-panel-light) !important;
   border-radius: 0 !important;
-  opacity: 1;
+  opacity: 1 !important;
 }
 
 body.pt98-theme .modal-footer {
-  border-top: 1px solid var(--pt98-panel-dark);
-  background: var(--pt98-panel);
+  border-top: 1px solid var(--pt98-panel-dark) !important;
+  background: var(--pt98-panel) !important;
 }
