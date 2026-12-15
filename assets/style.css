@@ -743,6 +743,356 @@ body.pt98-theme .video-wrapper {
   min-width: 0;
 }
 
+/* Control Panel: the routed content and its tabs share one window. */
+body.pt98-theme :is(my-admin-settings, my-admin-overview, my-admin-moderation, my-account) > .root {
+  margin: var(--pt98-gap);
+  padding: 3px;
+  min-width: 0;
+  background: var(--pt98-panel);
+  box-shadow: var(--pt98-bevel-raised);
+  color: black;
+
+  > .margin-content { margin: 0 !important; min-width: 0; }
+  > .margin-content[id] { padding: 8px !important; }
+  my-horizontal-menu .root.with-mb { margin: 0 !important; }
+  my-horizontal-menu h1 {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0 0 4px;
+    padding: 3px 5px;
+    background: var(--pt98-title-gradient);
+    color: white;
+    font: bold 12px/16px Tahoma, sans-serif;
+    my-global-icon { width: 16px; height: 16px; margin: 0; color: inherit; }
+  }
+
+  .list-overflow-parent { border: 0 !important; }
+  my-horizontal-menu ul { flex-wrap: wrap; }
+  .parent-container, .children-container {
+    margin: 0 !important;
+    padding: 2px 4px;
+    border-bottom: 1px solid #808080;
+    box-shadow: 0 1px white;
+  }
+
+  my-horizontal-menu .entry:is(.active, .child-active) {
+    background: var(--pt98-panel-light) !important;
+    box-shadow: var(--pt98-bevel-pressed);
+  }
+
+  my-lateral-menu {
+    .svg-container { display: none; }
+    .menu {
+      padding: 4px;
+      background: white;
+      box-shadow: var(--pt98-bevel-sunken);
+      margin-inline-end: 10px;
+    }
+    h1 { font-size: 13px; color: black; margin: 6px 0; }
+    .separator { padding: 4px; }
+    .separator > div { background: #aaa; }
+    a, my-unavailable-menu-entry {
+      padding: 5px 8px;
+      text-decoration: none;
+      font-size: 12px;
+    }
+    a { color: black; }
+    a:is(.active, :hover, :focus-visible) {
+      background: navy;
+      color: white;
+      outline-color: white !important;
+    }
+  }
+
+  my-admin-config > .root { gap: 0; }
+  my-admin-config > .root > div:first-child { min-width: 0; }
+  my-admin-config .flex-grow-1 { min-width: 0; }
+  my-admin-save-bar .root {
+    margin-bottom: 8px;
+    background: var(--pt98-panel);
+  }
+  my-admin-save-bar .root-bar {
+    gap: 6px;
+    padding: 5px 7px;
+    background: var(--pt98-panel);
+    box-shadow: var(--pt98-bevel-raised);
+    align-items: center;
+    flex-wrap: wrap;
+    h2 { margin: 0; font-size: 14px; color: black; white-space: normal; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 4px; }
+    .pre-config { margin: 0; }
+  }
+
+  .pt-two-cols {
+    margin: 8px 0 12px !important;
+    padding: 10px;
+    box-shadow: inset 1px 1px #808080, inset -1px -1px white,
+                inset 2px 2px white, inset -2px -2px #808080;
+    > :is(.title-col, .content-col) { padding: 0 6px; min-width: 0; }
+    .title-col :is(h2, h3):not(.pt-title-danger) {
+      color: navy;
+      font-size: 12px;
+      letter-spacing: normal;
+    }
+  }
+
+  my-plugin-card .plugin { margin: 6px 0; background: white !important; box-shadow: var(--pt98-bevel-sunken) !important; }
+  my-plugin-card .card-body { padding: 0; }
+  my-plugin-card .first-row { flex-wrap: wrap; gap: 4px; }
+  my-plugin-card .plugin-name { color: navy; font-weight: bold; }
+  my-plugin-card .plugin-version, my-plugin-card .description { color: #333; opacity: 1; }
+  .p-datatable-table-container { padding: 2px; background: white; box-shadow: var(--pt98-bevel-sunken); }
+  .p-datatable th { background: var(--pt98-panel); color: black; box-shadow: var(--pt98-bevel-raised); padding: 5px; }
+  .p-datatable td { color: black; background: white; border-bottom: 1px solid #ddd; }
+  .p-datatable tr:hover td { background: #e6efff; }
+}
+
+/* Shared by user settings, quick settings and the admin forms. */
+body.pt98-theme :is(my-admin-settings, my-admin-overview, my-admin-moderation, my-account,
+                    .modal-content:has(my-user-interface-settings, my-user-player-settings)) {
+  --fg-200: #333;
+  --fg-300: #333;
+  --fg-350: #222;
+  --fg-400: #111;
+  --bg-secondary-350: #dfdfdf;
+  --bg-secondary-400: #c0c0c0;
+  --input-check-active-fg: black;
+  --input-check-active-bg: white;
+
+  .form-group { margin-bottom: 12px; }
+  .form-group > label, .form-group-description, my-peertube-checkbox .root label,
+  my-select-radio [role="radiogroup"] > label {
+    font: 12px/1.4 Tahoma, Verdana, sans-serif;
+    color: #222;
+  }
+  .form-group > label { display: block; font-weight: bold; margin-bottom: 4px; }
+  .form-group :is(input, select, textarea, .p-select, .p-multiselect) { max-width: 100%; }
+  .p-multiselect, .p-autocomplete-input-multiple {
+    background: white;
+    color: black;
+    box-shadow: var(--pt98-bevel-sunken);
+    border: 0;
+  }
+  /* Bootstrap's grouped radio labels already act as buttons. */
+  my-select-radio .btn-check + .btn {
+    padding: 4px 8px;
+    margin: 0 !important;
+    font: 12px/16px Tahoma, sans-serif !important;
+  }
+  my-select-radio .btn-check + .btn::before { content: none !important; }
+  my-select-radio .btn-check:checked + .btn {
+    background: var(--pt98-panel-light) !important;
+    box-shadow: var(--pt98-bevel-pressed) !important;
+    font-weight: bold !important;
+  }
+  my-select-radio .btn-check:focus-visible + .btn { outline: 1px dotted black; outline-offset: -4px; }
+  my-peertube-checkbox input + span {
+    background: white !important;
+    box-shadow: var(--pt98-bevel-sunken);
+    border: 0 !important;
+    width: 15px !important;
+    min-width: 15px !important;
+    height: 15px !important;
+    animation: none !important;
+  }
+  my-peertube-checkbox input + span::before { content: none !important; }
+  my-peertube-checkbox input + span::after { left: 5px !important; top: 3px !important; border-color: black !important; }
+  my-peertube-checkbox input:focus-visible + span { outline: 1px dotted black; outline-offset: 1px; }
+  :is(input, select, textarea).input-error { outline: 1px solid #a00000 !important; }
+  .form-error { color: #900; }
+}
+
+body.pt98-theme .modal-content:has(my-user-interface-settings, my-user-player-settings) {
+  padding: 3px;
+  .modal-title { font: bold 12px/18px Tahoma, sans-serif; }
+  .modal-header button {
+    display: grid;
+    place-items: center;
+    min-width: 20px;
+    min-height: 18px !important;
+    height: 18px;
+    padding: 0 !important;
+    line-height: 1;
+  }
+  .modal-header button :is(my-global-icon, svg, path) {
+    display: block;
+    width: 14px !important;
+    height: 14px !important;
+    color: black !important;
+  }
+  .form-group .label { font-size: 13px; color: black; }
+  my-select-radio .btn-group-vertical {
+    display: flex;
+    flex-flow: row wrap;
+    > .btn { width: auto; }
+  }
+  .modal-body { padding: 10px; }
+  .section-label { color: navy; font-size: 12px; margin: 10px 0 !important; }
+}
+
+/* Public channel and account profiles. Use the existing localized headings. */
+body.pt98-theme .root:has(> :is(.channel-info, .account-info)) {
+  --x-margin-content: var(--pt98-gap);
+  --co-font-size: 13px;
+  --co-secondary-font-size: 12px;
+  --co-channel-handle-font-size: 12px;
+  --co-owner-handle-font-size: 12px;
+  padding-top: var(--pt98-gap);
+
+  > :is(.channel-info, .account-info, .bottom-owner, .margin-content:has(> my-horizontal-menu)),
+  my-account-video-channels > .margin-content,
+  my-videos-list > .margin-content {
+    margin-inline: var(--pt98-gap) !important;
+  }
+
+  > :is(.channel-info, .account-info, .margin-content:has(> my-horizontal-menu)),
+  my-account-video-channels .channels > .channel {
+    margin-block: 0 var(--pt98-gap) !important;
+    padding: 8px !important;
+    background: var(--pt98-panel) !important;
+    color: black;
+    box-shadow: var(--pt98-bevel-raised);
+    font-size: 13px;
+  }
+
+  :is(.channel-avatar-row, .account-avatar-row, .owner-block) {
+    --fg-300: #333;
+    --primary: #000080;
+
+    .section-label {
+      font: bold 11px/16px Tahoma, sans-serif;
+      color: #000080;
+      margin-bottom: 2px;
+    }
+
+    .actor-handle, .actor-counters {
+      color: #262626;
+      font-size: 12px;
+    }
+
+    .avatar {
+      outline: 1px solid #808080;
+      box-shadow: 1px 1px white;
+    }
+  }
+
+  :is(.channel-info, .account-info) > :is(.channel-avatar-row, .account-avatar-row) {
+    grid-column: 1;
+    margin: 0;
+    min-width: 0;
+
+    > my-actor-avatar { --co-avatar-size: 76px !important; }
+    > div { margin-inline-start: 10px; flex: 1; }
+    h1 { font-size: 19px; }
+    .actor-info { flex-wrap: wrap; gap: 5px; }
+    .channel-buttons.right { margin-inline-start: 0; }
+  }
+
+  :is(.channel-description, .account-info > .description) {
+    margin-block: 8px 0;
+    padding: 6px 8px;
+    background: white;
+    --bg: white;
+    box-shadow: var(--pt98-bevel-sunken);
+  }
+
+  .description-html p:last-child { margin-bottom: 0; }
+  .show-more, .channel-buttons.bottom, .account-info > .buttons { margin-block: 6px 0; }
+
+  .owner-card {
+    grid-row: 1 / 3;
+    margin-inline-start: 10px;
+    align-self: stretch;
+  }
+
+  .bottom-owner {
+    padding: 0 !important;
+    margin-bottom: var(--pt98-gap);
+    border: 0;
+  }
+
+  .owner-block {
+    padding: 7px;
+    background: var(--pt98-panel-light);
+    --bg-secondary-350: var(--pt98-panel-light);
+    box-shadow: var(--pt98-bevel-sunken);
+    font-size: 12px;
+
+    .avatar-row { margin: 0 0 4px; align-items: center; }
+    .account-avatar { margin: 0 !important; --co-avatar-size: 36px !important; }
+    .avatar-row .actor-info { margin: 0 8px; }
+    .avatar-row h4 { font-size: 14px; }
+    .view-account { margin-top: 5px !important; }
+    .view-account.complete { color: #000080 !important; border: 0 !important; text-decoration: underline; }
+  }
+
+  .margin-content:has(> my-horizontal-menu) {
+    padding: 5px !important;
+    gap: 5px;
+  }
+
+  my-horizontal-menu { margin: 0; min-width: 0; }
+  my-horizontal-menu .root.with-mb { padding: 0; margin: 0 !important; }
+  .list-overflow-parent { border: 0 !important; }
+  my-simple-search-input { width: 265px; }
+  my-simple-search-input, .input-group { min-width: 0; max-width: 100%; }
+  my-simple-search-input input { min-width: 0; max-width: none !important; width: 100% !important; height: 24px; }
+  my-simple-search-input .root { align-items: center; }
+
+  :is(my-copy-button, my-simple-search-input) button {
+    min-width: 26px !important;
+    width: 26px;
+    padding: 0 !important;
+    margin-inline-start: 3px;
+    my-global-icon { width: 16px; height: 16px; }
+  }
+
+  my-account-video-channels .channels > .channel {
+    --bg-secondary-350: var(--pt98-panel);
+    grid-template-columns: minmax(0, 1fr) auto;
+    max-width: none;
+
+    .channel-avatar-row { min-width: 0; }
+    .channel-avatar-row > my-actor-avatar { --co-avatar-size: 52px !important; margin-inline-end: 10px; }
+    h2.fs-5 { font-size: 16px !important; }
+    h2 a { color: navy; }
+    .description-html { margin-top: 4px; }
+    .videos-overflow-workaround { margin-top: 8px; grid-column: 1 / -1; min-width: 0; }
+    .videos { overflow-x: auto; padding: 4px; background: white !important; box-shadow: var(--pt98-bevel-sunken); }
+    .videos my-video-miniature { margin-inline-end: 6px; height: auto; }
+    /* Use the separate link instead of covering the last thumbnail. */
+    .miniature-show-channel { display: none; }
+    .button-show-channel {
+      display: block;
+      grid-column: 2;
+      grid-row: 3;
+      place-self: end;
+      margin-top: 6px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    my-account-video-channels .channels > .channel {
+      column-gap: 4px;
+      .channel-avatar-row { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr); }
+      .channel-avatar-row > my-actor-avatar { grid-row: 1 / 4; }
+      .actor-counters, .description-html { grid-column: 2; margin-inline: 0; }
+      .actor-counters { grid-row: 2; flex-wrap: wrap; }
+      .description-html { grid-row: 3; }
+      my-subscribe-button { grid-column: 1; grid-row: 3; margin-top: 6px; }
+    }
+    .account-info > .buttons { justify-content: flex-start; }
+    .channel-buttons.bottom { justify-content: flex-start; }
+    my-simple-search-input { width: 100%; }
+    my-video-channel-videos .videos { display: grid; grid-template-columns: minmax(0, 1fr); }
+    my-video-channel-videos .video-miniature.display-as-row:not(:has(.owner)) {
+      grid-template-areas: "title title" "thumb date";
+      .date-and-views { align-self: center; }
+    }
+  }
+}
+
 /* ==========================================================================
    Video miniature as a Win98 window
    ========================================================================== */
