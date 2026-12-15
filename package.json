@@ -21,6 +21,10 @@
     "LICENSE"
   ],
   "homepage": "https://github.com/SharkyRawr/peertube-theme-lunacode-98",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SharkyRawr/peertube-theme-lunacode-98.git"
+  },
   "author": "lunacode",
   "bugs": "https://github.com/SharkyRawr/peertube-theme-lunacode-98/issues",
   "staticDirs": {
