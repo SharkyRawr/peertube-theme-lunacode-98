@@ -744,7 +744,9 @@ body.pt98-theme .video-wrapper {
 }
 
 /* Control Panel: the routed content and its tabs share one window. */
-body.pt98-theme :is(my-admin-settings, my-admin-overview, my-admin-moderation, my-account) > .root {
+body.pt98-theme :is(my-admin-settings, my-admin-overview, my-admin-moderation, my-account) > .root,
+body.pt98-theme .root:has(> :is(#my-library-content, #my-channel-space-content, #my-video-space-content)),
+body.pt98-theme my-about > div {
   margin: var(--pt98-gap);
   padding: 3px;
   min-width: 0;
@@ -755,7 +757,7 @@ body.pt98-theme :is(my-admin-settings, my-admin-overview, my-admin-moderation, m
   > .margin-content { margin: 0 !important; min-width: 0; }
   > .margin-content[id] { padding: 8px !important; }
   my-horizontal-menu .root.with-mb { margin: 0 !important; }
-  my-horizontal-menu h1 {
+  my-horizontal-menu h1, > .margin-content > h1 {
     display: flex;
     align-items: center;
     gap: 5px;
@@ -842,14 +844,336 @@ body.pt98-theme :is(my-admin-settings, my-admin-overview, my-admin-moderation, m
   my-plugin-card .first-row { flex-wrap: wrap; gap: 4px; }
   my-plugin-card .plugin-name { color: navy; font-weight: bold; }
   my-plugin-card .plugin-version, my-plugin-card .description { color: #333; opacity: 1; }
-  .p-datatable-table-container { padding: 2px; background: white; box-shadow: var(--pt98-bevel-sunken); }
-  .p-datatable th { background: var(--pt98-panel); color: black; box-shadow: var(--pt98-bevel-raised); padding: 5px; }
-  .p-datatable td { color: black; background: white; border-bottom: 1px solid #ddd; }
+}
+
+/* 98.css fixes invisible checkboxes to the viewport. PrimeNG's 100% input
+   must cover only its own box, including in the select-all header. */
+body.pt98-theme .p-checkbox {
+  position: relative;
+  width: 16px;
+  height: 16px;
+
+  input.p-checkbox-input[type="checkbox"] {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .p-checkbox-box {
+    width: 100%;
+    height: 100%;
+    background: white !important;
+    color: black !important;
+    border: 0 !important;
+    box-shadow: var(--pt98-bevel-sunken);
+  }
+  .p-checkbox-icon { color: black !important; width: 12px; height: 12px; }
+  &:focus-within { outline: 1px dotted black; outline-offset: 1px; }
+}
+
+/* Explorer lists shared by Overview, My videos and the library. */
+body.pt98-theme my-table {
+  display: block;
+  min-width: 0;
+  .p-datatable-header, .p-paginator {
+    padding: 5px;
+    background: var(--pt98-panel);
+    color: black;
+    box-shadow: var(--pt98-bevel-raised);
+  }
+  .caption, .caption .right-block, .p-paginator {
+    min-height: 0;
+    gap: 5px;
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .caption .left-block { font: bold 13px Tahoma, sans-serif; color: navy; }
+  .p-paginator button { min-width: 24px; height: 24px; padding: 2px; }
+  button.p-paginator-page-selected { box-shadow: var(--pt98-bevel-pressed) !important; }
+  .p-datatable-table-container {
+    overflow: auto;
+    padding: 2px;
+    background: white;
+    box-shadow: var(--pt98-bevel-sunken);
+  }
+  table { width: 100%; border-spacing: 0; box-shadow: none; }
+  .p-datatable :is(th, td) {
+    padding: 4px 6px !important;
+    font: 12px/1.35 Tahoma, sans-serif;
+    color: black;
+    border: 0;
+  }
+  .p-datatable th {
+    background: var(--pt98-panel);
+    box-shadow: var(--pt98-bevel-raised);
+    white-space: nowrap;
+  }
+  .p-datatable td { background: white; border-bottom: 1px solid #ddd; }
   .p-datatable tr:hover td { background: #e6efff; }
+  .p-datatable tr:has(.checkbox-cell input:checked) td { background: #c5dcff; }
+  .checkbox-cell { text-align: center; }
+  .chip, .muted, .channel-sub-link-in-cell { font-size: 12px; color: #333; }
+  .pt-badge { border: 1px solid #888; padding: 1px 4px; font-size: 11px; }
+  :is(my-video-cell, my-video-playlist-miniature) img { max-width: 128px; }
+}
+
+body.pt98-theme :is(#admin-overview-content, #my-video-space-content, #my-library-content, #my-channel-space-content) {
+  .peertube-create-button {
+    display: inline-flex;
+    border: 0;
+    align-items: center;
+    gap: 4px;
+    background: var(--pt98-panel);
+    box-shadow: var(--pt98-bevel-raised);
+    padding: 5px 10px;
+    color: black;
+    font: bold 12px Tahoma, sans-serif;
+    text-decoration: none;
+    &:active { box-shadow: var(--pt98-bevel-pressed); }
+  }
+  .channel-filters, .top-buttons, .d-flex:has(> my-search-input) {
+    display: flex;
+    align-items: center !important;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 6px;
+    margin: 0 0 6px !important;
+    border: 0;
+    box-shadow: var(--pt98-bevel-raised);
+  }
+  my-search-input, .search-wrapper, my-search-input input { min-width: 0; max-width: 100%; }
+  .total-items, .channel-label, .form-group > .label { font: bold 13px Tahoma, sans-serif; color: navy; }
+  my-channel-toggle button.root {
+    background: var(--pt98-panel) !important;
+    box-shadow: var(--pt98-bevel-raised) !important;
+    padding: 4px 8px 4px 4px !important;
+    gap: 5px;
+    my-actor-avatar { position: static; border: 0; }
+    .info { background: transparent; padding: 0; }
+    .name { font-size: 12px; color: black; }
+    &.active, &:active {
+      background: var(--pt98-panel-light) !important;
+      box-shadow: var(--pt98-bevel-pressed) !important;
+      .name { color: navy; }
+    }
+  }
+  .no-results {
+    display: block;
+    margin: 0;
+    padding: 24px 12px;
+    background: white;
+    color: #333;
+    text-align: center;
+    font: 12px/1.6 Tahoma, sans-serif;
+    > div:first-child { color: navy; font-weight: bold; }
+  }
+}
+
+body.pt98-theme :is(#my-channel-space-content, #my-library-content) {
+  .results-container { min-height: 0; }
+  .video-channels > .channel, .actors > .actor {
+    margin: 0 0 5px;
+    padding: 9px;
+    background: white;
+    color: black;
+    box-shadow: var(--pt98-bevel-sunken);
+    border: 0;
+    min-height: 0;
+  }
+  .channel-info, .actors > .actor { gap: 10px; flex-wrap: wrap; }
+  .channel-info > my-actor-avatar a > :is(img, div) {
+    width: 76px;
+    height: 76px;
+    box-shadow: var(--pt98-bevel-raised);
+    padding: 2px;
+  }
+  .metadata, .actor-info { max-width: 100%; overflow-wrap: anywhere; }
+  .display-name, .actor-display-name { font: bold 14px Tahoma, sans-serif; }
+  .handle, .followers, .videos-info, .actor-name, .actor-followers { font-size: 12px; color: #333; }
+  .chart-container {
+    min-width: min(240px, 100%);
+    max-width: min(600px, 100%);
+    height: 128px;
+    flex-basis: 30%;
+    padding: 4px;
+    box-shadow: var(--pt98-bevel-sunken);
+  }
+  .buttons { flex-shrink: 1; }
+}
+
+body.pt98-theme #my-library-content {
+  .history-switch my-input-switch input + label {
+    background: white;
+    box-shadow: var(--pt98-bevel-sunken);
+    &::before { content: none; }
+    &::after { background: var(--pt98-panel); box-shadow: var(--pt98-bevel-raised); }
+  }
+  .history-switch my-input-switch input:checked + label { background: navy; }
+  my-videos-selection .videos, .playlist-elements {
+    padding: 3px;
+    background: white !important;
+    box-shadow: var(--pt98-bevel-sunken);
+  }
+  my-videos-selection .videos > .video {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 0;
+    gap: 5px;
+    padding: 4px;
+    border-bottom: 1px solid silver;
+    my-video-miniature { flex: 1 1 320px; min-width: 0; height: auto; }
+    .action-button { margin-inline-start: auto; align-self: center; }
+    .video-miniature.display-as-row {
+      grid-template-columns: min(40%, 160px) minmax(0, 1fr) !important;
+      grid-template-areas: "thumb title" "thumb owner" "thumb date";
+      grid-template-rows: auto auto 1fr;
+      my-video-thumbnail { margin: 0 !important; }
+      @media (max-width: 500px) {
+        grid-template-areas: "title title" "thumb owner" "thumb date";
+      }
+    }
+  }
+  my-video-playlist-miniature .miniature-thumbnail {
+    outline: 2px solid #808080;
+    outline-offset: -2px;
+    .miniature-playlist-info-overlay { background: #000080d9; color: white; font-size: 12px; }
+  }
+  my-video-playlist-element-miniature .video {
+    background: white;
+    padding: 4px;
+    border: 0;
+    &:is(:hover, :focus-within) { background: #e6efff; }
+    .video-info-name { color: navy; font: bold 12px Tahoma, sans-serif; }
+    .more-button { opacity: 1; }
+    @media (max-width: 500px) {
+      --co-miniature-width: 80px;
+      --co-miniature-height: 45px;
+    }
+  }
+  .root:has(> .playlist-info) {
+    display: grid;
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    gap: 8px;
+    .playlist-info { width: 100%; margin: 0; padding: 6px; box-shadow: var(--pt98-bevel-raised); }
+    my-video-playlist-miniature { width: 100%; min-width: 0; }
+    .miniature-name { font-size: 14px; color: navy; }
+    .miniature-info { padding: 5px; background: white; box-shadow: var(--pt98-bevel-sunken); }
+    .playlist-buttons { margin: 8px 0 0; flex-wrap: wrap; }
+    .playlist-elements > .videos > .video { padding: 5px; border-bottom: 1px solid silver; }
+    @media (max-width: 900px) {
+      grid-template-columns: minmax(0, 1fr);
+      .playlist-info { max-width: 300px; margin-inline: auto; }
+      .playlist-elements { grid-column: 1; }
+    }
+  }
+}
+
+/* Expanded navigation. Keep the collapse button in flow above the links. */
+body.pt98-theme #left-menu .menu-container:not(.collapsed) {
+  --co-menu-x-padding: 5px;
+  height: auto;
+  max-height: calc(100dvh - var(--header-height) - 2 * var(--pt98-gap));
+  overflow-y: auto;
+  .main-menu-wrapper, .main-menu-scrollbar { height: auto; max-height: none; overflow: visible; }
+  .main-menu .toggle-menu-container {
+    background: var(--pt98-window-icon) left 4px center no-repeat, var(--pt98-title-gradient);
+    padding: 2px !important;
+  }
+  .toggle-menu {
+    position: static;
+    display: flex;
+    margin: 0 !important;
+    margin-inline-start: auto !important;
+    padding: 0 !important;
+    my-global-icon { width: 16px; height: 16px; }
+    width: 22px;
+    height: 20px;
+    background: var(--pt98-panel) !important;
+    box-shadow: var(--pt98-bevel-raised) !important;
+  }
+  .block-title {
+    max-width: 100%;
+    margin: 0 !important;
+    padding: 2px 4px;
+    font-weight: bold;
+  }
+  .menu-link my-global-icon { width: 18px; height: 18px; top: 0; color: inherit; }
+  .menu-link my-global-icon + span { margin: 0; }
+  .menu-button, .more-info-btn-container { padding: 0; }
+  .more-info-btn { margin-top: 3px !important; }
+  .description { font-size: 12px; color: #333; }
+  .main-menu-wrapper + div { margin: 4px !important; padding: 5px; color: black; box-shadow: var(--pt98-bevel-sunken); }
+  @media (max-width: 500px) {
+    margin-top: calc(-1 * var(--header-height)) !important;
+    max-height: 100dvh;
+  }
+}
+
+/* About and instance properties */
+body.pt98-theme .main-col my-about {
+  > div > .margin-content > h1 my-global-icon { width: 16px; height: 16px; line-height: 16px; }
+  .instance-info > div:has(.instance-name) { flex: 1 1 170px; }
+  .content .specifics .pt-badge { background: navy; color: white; }
+  .content .block > :last-child { margin-bottom: 0; }
+  .instance-info-container { background: white; box-shadow: var(--pt98-bevel-sunken); margin-bottom: 5px; }
+  .instance-info { gap: 10px; align-items: center; padding: 10px; }
+  .instance-info > div { min-width: 0; overflow-wrap: anywhere; }
+  .avatar img { width: 64px; height: 64px; }
+  .instance-name { font: bold 18px Tahoma, sans-serif; color: navy; margin-bottom: 4px; }
+  .instance-description { font-size: 13px; color: black; }
+  .social-buttons .external-link { margin-bottom: 4px !important; }
+  my-about-instance > .margin-content { margin: 0 !important; }
+  my-about-instance .content {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 8px;
+    padding: 8px 4px;
+    overflow-wrap: anywhere;
+    @media (max-width: 960px) { grid-template-columns: minmax(0, 1fr); }
+  }
+  my-instance-stat-rules { min-width: 0; max-width: none; }
+  my-instance-stat-rules .root { background: transparent; padding: 0; }
+  .content .block, .stats-block, .usage-rules-block {
+    margin: 0 0 6px;
+    padding: 3px;
+    background: var(--pt98-panel);
+    box-shadow: var(--pt98-bevel-raised);
+    h4 { background: var(--pt98-title-gradient); margin: 0 0 4px; padding: 4px; color: white; font: bold 12px Tahoma, sans-serif; }
+  }
+  .content .block { padding: 8px; h4 { margin: -5px -5px 6px; } }
+  .content .text-content, .usage-rule .rule-content { font-size: 12px; color: #333; }
+  my-instance-stat-rules .stats-block .blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 3px; }
+  .blocks .stat {
+    > :is(a, div) { font-size: 12px; }
+    > my-global-icon { display: none; }
+    background: white;
+    box-shadow: var(--pt98-bevel-sunken);
+    border: 0;
+    width: auto;
+    min-width: 0;
+    padding: 8px 4px;
+    font-size: 12px;
+    strong { font: bold 18px Tahoma, sans-serif; color: navy; }
+  }
+  my-instance-stat-rules .usage-rules-block .blocks { gap: 0; background: white; padding: 3px; box-shadow: var(--pt98-bevel-sunken); }
+  .usage-rules-block .blocks .usage-rule {
+    padding: 8px;
+    background: white;
+    border: 0;
+    border-bottom: 1px solid silver;
+    color: black;
+    font-size: 12px;
+    .icon-container { flex: none; }
+    .icon-status { background: white; }
+    .icon-container > my-global-icon:first-child { display: block; width: 28px; height: 28px; line-height: 28px; color: navy; }
+  }
 }
 
 /* Shared by user settings, quick settings and the admin forms. */
 body.pt98-theme :is(my-admin-settings, my-admin-overview, my-admin-moderation, my-account,
+                    #my-library-content, #my-channel-space-content, #my-video-space-content,
                     .modal-content:has(my-user-interface-settings, my-user-player-settings)) {
   --fg-200: #333;
   --fg-300: #333;
