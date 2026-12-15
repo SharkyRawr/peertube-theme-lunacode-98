@@ -6,25 +6,80 @@
   --pt98-panel-light: #dfdfdf;
   --pt98-panel-dark: #808080;
   --pt98-panel-deep: #0a0a0a;
-  --pt98-text: #222;
+  --pt98-text: #000;
   --pt98-title: #fff;
-  --pt98-title-bg-start: #0a246a;
-  --pt98-title-bg-end: #3a6ea5;
-  --pt98-link: #0000ff;
+  --pt98-title-bg-start: #000080;
+  --pt98-title-bg-end: #1084d0;
+  --pt98-link: #0000ee;
   --pt98-link-visited: #551a8b;
+  --pt98-bevel-raised:
+    inset -1px -1px #0a0a0a,
+    inset 1px 1px #fff,
+    inset -2px -2px #808080,
+    inset 2px 2px #dfdfdf;
+  --pt98-bevel-pressed:
+    inset -1px -1px #fff,
+    inset 1px 1px #0a0a0a,
+    inset -2px -2px #dfdfdf,
+    inset 2px 2px #808080;
+  --pt98-bevel-sunken:
+    inset -1px -1px #fff,
+    inset 1px 1px #808080,
+    inset -2px -2px #dfdfdf,
+    inset 2px 2px #0a0a0a;
+  --pt98-win-buttons: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='14' viewBox='0 0 44 14'%3E%3Cg fill='%23c0c0c0' stroke='%23000'%3E%3Crect x='.5' y='.5' width='13' height='13'/%3E%3Crect x='15.5' y='.5' width='13' height='13'/%3E%3Crect x='30.5' y='.5' width='13' height='13'/%3E%3C/g%3E%3Cpath d='M3 10h8M18 3h8v8h-8zM20 5h4M33 3l8 8M41 3l-8 8' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E");
+  --pt98-mp-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='black' d='M1 1h14v14H1z'/%3E%3Cpath fill='silver' d='M2 2h12v12H2z'/%3E%3Cpath fill='navy' d='M3 3h10v7H3z'/%3E%3Cpath fill='aqua' d='M6 4v5l5-3z'/%3E%3Cpath fill='black' d='M3 11h7v1H3z'/%3E%3Cpath fill='red' d='M11 11h2v2h-2z'/%3E%3C/svg%3E");
+  --pt98-window-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='black' d='M0 3h6l2 2h7v9H0z'/%3E%3Cpath fill='olive' d='M1 4h5l2 2h6v7H1z'/%3E%3Cpath fill='yellow' d='M1 4h5v2H1zm0 3h13v6H1z'/%3E%3Cpath fill='white' d='M1 7h13v1H1z'/%3E%3Cpath fill='black' d='M9 2h5v1H9zm-1 1h1v4H8zm6 0h1v4h-1zm-5 4h5v1H9zm0 1h2l-4 4H5z'/%3E%3Cpath fill='aqua' d='M9 3h5v4H9z'/%3E%3C/svg%3E");
+  --pt98-video-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Crect x='1' y='2' width='12' height='10' fill='%23fff' stroke='%23000'/%3E%3Crect x='4' y='4' width='6' height='6' fill='%23000080' stroke='%23000'/%3E%3Cpath d='M1 4h2M1 7h2M1 10h2M11 4h2M11 7h2M11 10h2' stroke='%23000'/%3E%3C/svg%3E");
+  --pt98-title-gradient: linear-gradient(90deg, var(--pt98-title-bg-start) 0%, var(--pt98-title-bg-end) 100%);
 }
+
+/* ==========================================================================
+   Desktop base
+   ========================================================================== */
 
 html,
 body {
   min-height: 100%;
 }
 
+html {
+  background: var(--pt98-desktop);
+}
+
 body.pt98-theme {
+  --header-height: 66px;
+  --pt98-gap: 10px;
+  --bg: #008080;
+  --fg: #000;
+  --bg-secondary: #c0c0c0;
+  --header-bg: #c0c0c0;
+  --header-fg: #000;
+  --menu-bg: #c0c0c0;
+  --menu-fg: #000;
+  --input-fg: #000;
+  --input-bg: #fff;
+  --input-border-color: #808080;
+  --input-border-radius: 0;
+  --textarea-fg: #000;
+  --textarea-bg: #fff;
+  --bs-body-color: #000;
+  --bs-body-bg: #008080;
+  --bs-link-color: #0000ee;
+  --bs-link-hover-color: #000080;
+  color-scheme: light;
+  min-height: 100vh;
   background: var(--pt98-desktop) !important;
-  color: var(--pt98-text);
-  font-family: "MS Sans Serif", Tahoma, Verdana, sans-serif;
-  font-size: 14px;
+  color: var(--pt98-text) !important;
+  font-family: "MS Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 12px;
   line-height: 1.35;
+}
+
+body.pt98-theme *,
+body.pt98-theme *::before,
+body.pt98-theme *::after {
+  border-radius: 0 !important;
 }
 
 body.pt98-theme a {
@@ -35,209 +90,28 @@ body.pt98-theme a:visited {
   color: var(--pt98-link-visited);
 }
 
-body.pt98-theme #header,
-body.pt98-theme header,
-body.pt98-theme my-header,
-body.pt98-theme .top-menu,
-body.pt98-theme .navbar,
-body.pt98-theme .instance-header {
-  background: var(--pt98-panel) !important;
-  border: 0 !important;
-  box-shadow:
-    inset -1px -1px var(--pt98-panel-deep),
-    inset 1px 1px #fff,
-    inset -2px -2px var(--pt98-panel-dark),
-    inset 2px 2px var(--pt98-panel-light) !important;
-  padding-top: 4px;
-  padding-bottom: 4px;
-}
-
-body.pt98-theme #content,
-body.pt98-theme main,
-body.pt98-theme .main-col,
-body.pt98-theme .sub-menu,
-body.pt98-theme .settings-menu,
-body.pt98-theme aside,
-body.pt98-theme nav {
-  background: transparent !important;
-}
-
-body.pt98-theme .card,
-body.pt98-theme .dropdown-menu,
-body.pt98-theme .modal-content,
-body.pt98-theme .notification,
-body.pt98-theme .alert,
-body.pt98-theme .video-miniature,
-body.pt98-theme my-video-miniature,
-body.pt98-theme my-video-miniature .video-miniature,
-body.pt98-theme .video-description,
-body.pt98-theme .channel-information,
-body.pt98-theme .comment,
-body.pt98-theme table,
-body.pt98-theme .table {
-  border: none;
-  background: var(--pt98-panel);
-  color: var(--pt98-text);
-  box-shadow:
-    inset -1px -1px var(--pt98-panel-deep),
-    inset 1px 1px #fff,
-    inset -2px -2px var(--pt98-panel-dark),
-    inset 2px 2px var(--pt98-panel-light) !important;
-  border-radius: 0 !important;
-}
-
-body.pt98-theme .card,
-body.pt98-theme .modal-content,
-body.pt98-theme .notification,
-body.pt98-theme .alert {
-  padding: 8px;
-}
-
-body.pt98-theme .nav-tabs {
-  border-bottom: 1px solid var(--pt98-panel-dark);
-}
-
-body.pt98-theme .nav-tabs .nav-link {
-  border-radius: 0 !important;
-  border: 0 !important;
-  color: #333 !important;
-  margin-right: 2px;
-  background: var(--pt98-panel) !important;
-  box-shadow:
-    inset -1px -1px var(--pt98-panel-dark),
-    inset 1px 1px #fff,
-    inset -2px -2px var(--pt98-panel-dark),
-    inset 2px 2px var(--pt98-panel-light);
-}
-
-body.pt98-theme .nav-tabs .nav-link.active {
-  background: #fff !important;
-  color: #000 !important;
-  box-shadow:
-    inset -1px -1px var(--pt98-panel),
-    inset 1px 1px #fff,
-    inset -2px -2px var(--pt98-panel-light),
-    inset 2px 2px var(--pt98-panel-dark);
-}
-
-body.pt98-theme .btn,
-body.pt98-theme button,
-body.pt98-theme a.btn,
-body.pt98-theme [role="button"] {
-  border: 0 !important;
-  border-radius: 0 !important;
-  min-height: 24px;
-  color: #222 !important;
-  background: var(--pt98-panel) !important;
-  box-shadow:
-    inset -1px -1px var(--pt98-panel-deep),
-    inset 1px 1px #fff,
-    inset -2px -2px var(--pt98-panel-dark),
-    inset 2px 2px var(--pt98-panel-light) !important;
-  cursor: default !important;
-}
-
-body.pt98-theme .btn:active,
-body.pt98-theme button:active,
-body.pt98-theme a.btn:active,
-body.pt98-theme [role="button"]:active {
-  box-shadow:
-    inset -1px -1px #fff,
-    inset 1px 1px var(--pt98-panel-deep),
-    inset -2px -2px var(--pt98-panel-light),
-    inset 2px 2px var(--pt98-panel-dark) !important;
-}
-
-body.pt98-theme .btn-primary,
-body.pt98-theme .btn-secondary {
-  background: var(--pt98-panel) !important;
-  color: #000 !important;
-}
-
-body.pt98-theme input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
-body.pt98-theme textarea,
-body.pt98-theme select,
-body.pt98-theme .form-control,
-body.pt98-theme .form-select {
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: #fff !important;
-  color: #000 !important;
-  box-shadow:
-    inset -1px -1px #fff,
-    inset 1px 1px var(--pt98-panel-dark),
-    inset -2px -2px var(--pt98-panel-light),
-    inset 2px 2px var(--pt98-panel-deep) !important;
-}
-
-body.pt98-theme .form-check-input,
-body.pt98-theme input[type="checkbox"],
-body.pt98-theme input[type="radio"] {
-  border-radius: 0 !important;
-  border: 1px solid #000 !important;
-  background-color: #fff !important;
-  accent-color: #000;
-}
-
-body.pt98-theme .left-menu,
-body.pt98-theme my-left-menu,
-body.pt98-theme .menu-column,
-body.pt98-theme .sub-menu {
-  background: var(--pt98-panel) !important;
-  border: 0 !important;
-  box-shadow:
-    inset -1px -1px var(--pt98-panel-deep),
-    inset 1px 1px #fff,
-    inset -2px -2px var(--pt98-panel-dark),
-    inset 2px 2px var(--pt98-panel-light);
-}
-
-body.pt98-theme .left-menu a.active,
-body.pt98-theme .menu-column a.active,
-body.pt98-theme .sub-menu a.active,
-body.pt98-theme .nav-link.active {
-  color: #000 !important;
-}
-
-body.pt98-theme .title-bar {
-  background: linear-gradient(
-    90deg,
-    var(--pt98-title-bg-start) 0%,
-    var(--pt98-title-bg-end) 100%
-  ) !important;
-  color: var(--pt98-title) !important;
-  border-radius: 0 !important;
-}
-
-body.pt98-theme .title-bar-text,
-body.pt98-theme .modal-title,
 body.pt98-theme h1,
 body.pt98-theme h2,
-body.pt98-theme h3 {
-  font-weight: 700;
+body.pt98-theme h3,
+body.pt98-theme h4,
+body.pt98-theme h5,
+body.pt98-theme h6 {
+  font-family: inherit;
+  color: inherit;
 }
 
-body.pt98-theme .pagination .page-link {
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: var(--pt98-panel) !important;
-  color: #000 !important;
-  box-shadow:
-    inset -1px -1px var(--pt98-panel-deep),
-    inset 1px 1px #fff,
-    inset -2px -2px var(--pt98-panel-dark),
-    inset 2px 2px var(--pt98-panel-light);
+body.pt98-theme ::selection {
+  background: #000080;
+  color: #fff;
 }
 
-body.pt98-theme .pagination .page-item.active .page-link {
-  background: #fff !important;
+body.pt98-theme :focus-visible {
+  outline: 1px dotted #000 !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
 }
 
-body.pt98-theme .video-js,
-body.pt98-theme video {
-  border-radius: 0 !important;
-}
-
+/* Classic Win98 scrollbars */
 body.pt98-theme ::-webkit-scrollbar {
   width: 16px;
   height: 16px;
@@ -252,77 +126,1934 @@ body.pt98-theme ::-webkit-scrollbar-track {
 body.pt98-theme ::-webkit-scrollbar-thumb {
   background: var(--pt98-panel);
   border: 0;
-  box-shadow:
-    inset -1px -1px var(--pt98-panel-deep),
-    inset 1px 1px #fff,
-    inset -2px -2px var(--pt98-panel-dark),
-    inset 2px 2px var(--pt98-panel-light);
+  box-shadow: var(--pt98-bevel-raised);
 }
 
-body.pt98-theme [class*="text-muted"],
-body.pt98-theme .text-muted {
-  color: #555 !important;
+/* ==========================================================================
+   Shared controls
+   ========================================================================== */
+
+body.pt98-theme .btn,
+body.pt98-theme .peertube-button,
+body.pt98-theme .peertube-button-link,
+body.pt98-theme .action-button,
+body.pt98-theme input[type="submit"],
+body.pt98-theme input[type="button"],
+body.pt98-theme button:not(.button-unstyle):not(.vjs-button):not(.vjs-big-play-button):not(.vjs-control):not(.vjs-stats-close) {
+  border: 0 !important;
+  border-radius: 0 !important;
+  min-height: 24px;
+  padding: 3px 10px;
+  color: #000 !important;
+  background: var(--pt98-panel) !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 400;
+  cursor: default !important;
+  text-decoration: none !important;
 }
 
-/* Search bar */
-body.pt98-theme my-search-bar input,
-body.pt98-theme .search-bar input,
-body.pt98-theme input[type="search"] {
+body.pt98-theme .btn:active,
+body.pt98-theme .peertube-button:active,
+body.pt98-theme .peertube-button-link:active,
+body.pt98-theme button:not(.button-unstyle):not(.vjs-button):not(.vjs-control):active,
+body.pt98-theme input[type="submit"]:active {
+  box-shadow: var(--pt98-bevel-pressed) !important;
+}
+
+body.pt98-theme .btn-primary,
+body.pt98-theme .btn-secondary,
+body.pt98-theme .primary-button,
+body.pt98-theme .secondary-button,
+body.pt98-theme .tertiary-button,
+body.pt98-theme .action-button.active {
+  color: #000 !important;
+  background: var(--pt98-panel) !important;
+}
+
+body.pt98-theme .button-unstyle,
+body.pt98-theme button.button-unstyle {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  font: inherit !important;
+  color: inherit !important;
+  cursor: pointer !important;
+}
+
+body.pt98-theme .action-button.active,
+body.pt98-theme .nav-link.active {
+  box-shadow: var(--pt98-bevel-pressed) !important;
+}
+
+body.pt98-theme .icon-only,
+body.pt98-theme .peertube-button.icon-only,
+body.pt98-theme .peertube-button-link.icon-only {
+  padding: 0 !important;
+  width: 26px !important;
+  min-width: 26px !important;
+  height: 26px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+body.pt98-theme .icon-only my-global-icon svg,
+body.pt98-theme .action-button my-global-icon svg,
+body.pt98-theme .peertube-button my-global-icon svg,
+body.pt98-theme .peertube-button-link my-global-icon svg {
+  color: #000 !important;
+  stroke: currentColor;
+}
+
+body.pt98-theme input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]),
+body.pt98-theme textarea,
+body.pt98-theme select,
+body.pt98-theme .form-control,
+body.pt98-theme .form-select {
   border: 0 !important;
   border-radius: 0 !important;
   background: #fff !important;
   color: #000 !important;
-  box-shadow:
-    inset -1px -1px #fff,
-    inset 1px 1px var(--pt98-panel-dark),
-    inset -2px -2px var(--pt98-panel-light),
-    inset 2px 2px var(--pt98-panel-deep) !important;
+  box-shadow: var(--pt98-bevel-sunken) !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  padding: 3px 5px !important;
 }
 
-/* Nav link hover - Win98 blue selection */
-body.pt98-theme .navbar .nav-link:hover,
-body.pt98-theme my-header .nav-link:hover,
-body.pt98-theme .top-menu a:hover {
+body.pt98-theme input::placeholder,
+body.pt98-theme textarea::placeholder {
+  color: #808080 !important;
+  opacity: 1;
+}
+
+body.pt98-theme .form-check-input,
+body.pt98-theme input[type="checkbox"],
+body.pt98-theme input[type="radio"] {
+  border: 1px solid #000 !important;
+  border-radius: 0 !important;
+  background-color: #fff !important;
+  accent-color: #000080;
+}
+
+/* PrimeNG select */
+body.pt98-theme .p-select {
+  background: #fff !important;
+  color: #000 !important;
+  box-shadow: var(--pt98-bevel-sunken) !important;
+  border: 0 !important;
+  min-height: 24px;
+}
+
+body.pt98-theme .p-select .p-select-label {
+  padding: 2px 6px !important;
+  color: #000 !important;
+  font-size: 12px !important;
+  line-height: 18px;
+}
+
+body.pt98-theme .p-select .p-select-dropdown {
+  width: 22px !important;
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
+}
+
+body.pt98-theme .p-select .p-select-dropdown svg {
+  color: #000 !important;
+}
+
+body.pt98-theme .p-select-overlay,
+body.pt98-theme .p-dropdown-panel,
+body.pt98-theme .p-multiselect-panel {
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
+  border: 0 !important;
+  padding: 2px !important;
+}
+
+body.pt98-theme .p-select-option,
+body.pt98-theme .p-dropdown-item,
+body.pt98-theme .p-multiselect-item {
+  color: #000 !important;
+  font-size: 12px !important;
+  padding: 3px 8px !important;
+  background: transparent !important;
+}
+
+body.pt98-theme .p-select-option:hover,
+body.pt98-theme .p-select-option.p-focus,
+body.pt98-theme .p-dropdown-item:hover,
+body.pt98-theme .p-multiselect-item:hover {
   background: #000080 !important;
   color: #fff !important;
+}
+
+/* PrimeNG input switch (autoplay) */
+body.pt98-theme .p-inputswitch {
+  width: 34px !important;
+  height: 18px !important;
+}
+
+body.pt98-theme .p-inputswitch .p-inputswitch-slider {
+  background: #fff !important;
+  box-shadow: var(--pt98-bevel-sunken) !important;
+}
+
+body.pt98-theme .p-inputswitch .p-inputswitch-slider::before {
+  background: var(--pt98-panel) !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
+  width: 12px !important;
+  height: 12px !important;
+  left: 3px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+
+body.pt98-theme .p-inputswitch.p-inputswitch-checked .p-inputswitch-slider {
+  background: #000080 !important;
+}
+
+body.pt98-theme .p-inputswitch.p-inputswitch-checked .p-inputswitch-slider::before {
+  transform: translateY(-50%) translateX(16px) !important;
+}
+
+/* ==========================================================================
+   Header, left menu & desktop background
+   ========================================================================== */
+
+body.pt98-theme .root-header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  box-sizing: border-box !important;
+  gap: 3px;
+  padding: 3px 3px 4px !important;
+  background: var(--pt98-panel) !important;
+  box-shadow:
+    var(--pt98-bevel-raised),
+    0 2px 0 rgba(0, 0, 0, 0.35) !important;
+  border-bottom: 0 !important;
+  height: var(--header-height) !important;
+}
+
+body.pt98-theme .root-header::before {
+  content: "PeerTube Explorer";
+  display: block;
+  flex: 0 0 20px;
+  min-height: 20px;
+  box-sizing: border-box;
+  padding: 3px 50px 3px 22px;
+  background:
+    var(--pt98-win-buttons) right 2px center / 44px 14px no-repeat,
+    var(--pt98-window-icon) left 3px center / 16px 16px no-repeat,
+    var(--pt98-title-gradient) !important;
+  color: #fff !important;
+  font-family: "MS Sans Serif", Tahoma, Verdana, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.pt98-theme my-header,
+body.pt98-theme my-header .root,
+body.pt98-theme header {
+  background: transparent !important;
+  color: #000 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+body.pt98-theme my-header {
+  display: block !important;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto !important;
+}
+
+body.pt98-theme my-header .root {
+  box-sizing: border-box;
+  height: 100% !important;
+  padding: 0 6px !important;
+}
+
+body.pt98-theme .peertube-title {
+  color: #000 !important;
   text-decoration: none !important;
 }
 
-/* Video thumbnail hover - Win98 selected icon look */
-body.pt98-theme my-video-miniature:hover,
-body.pt98-theme .video-miniature:hover {
-  outline: 1px dotted #000 !important;
+body.pt98-theme .peertube-title .logo {
+  width: 24px !important;
+  min-width: 24px !important;
+  height: 24px !important;
+  object-fit: contain;
+  border: 1px solid #fff;
+  box-shadow: 0 0 0 1px #000;
+  background: #fff;
 }
 
-body.pt98-theme my-video-miniature:hover .video-miniature-information,
-body.pt98-theme .video-miniature:hover .video-miniature-information {
+body.pt98-theme .peertube-title .instance-name {
+  color: #000 !important;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+body.pt98-theme my-search-typeahead {
+  max-width: 460px;
+}
+
+body.pt98-theme my-search-typeahead #typeahead-container {
+  position: relative !important;
+  display: block !important;
+  background: transparent;
+}
+
+body.pt98-theme my-search-typeahead .search-button {
+  position: absolute !important;
+  left: 2px !important;
+  top: 2px !important;
+  bottom: auto !important;
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background: var(--pt98-panel) !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
+  border: 0 !important;
+  z-index: 2;
+}
+
+body.pt98-theme my-search-typeahead .search-button my-global-icon,
+body.pt98-theme my-search-typeahead .search-button svg {
+  color: #000 !important;
+  width: 14px !important;
+  height: 14px !important;
+}
+
+body.pt98-theme my-search-typeahead input#search-video {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 26px !important;
+  min-width: 0;
+  margin: 0 !important;
+  border: 0 !important;
+  background: #fff !important;
+  color: #000 !important;
+  box-shadow: var(--pt98-bevel-sunken) !important;
+  padding: 2px 6px 2px 30px !important;
+  font-size: 12px !important;
+}
+
+body.pt98-theme my-search-typeahead .jump-to-suggestions {
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
+  padding: 4px !important;
+  z-index: 20000;
+}
+
+body.pt98-theme my-search-typeahead .jump-to-suggestions .muted {
+  color: #333 !important;
+}
+
+body.pt98-theme .sub-header-container {
+  background: transparent !important;
+}
+
+body.pt98-theme #content,
+body.pt98-theme .main-col,
+body.pt98-theme .main-row,
+body.pt98-theme .main-row > *,
+body.pt98-theme my-home-menu,
+body.pt98-theme my-videos-list,
+body.pt98-theme my-video-watch,
+body.pt98-theme my-video-watch > .root,
+body.pt98-theme my-login,
+body.pt98-theme .videos,
+body.pt98-theme .videos > * {
+  background: transparent !important;
+}
+
+body.pt98-theme .main-col {
+  color: #000;
+}
+
+body.pt98-theme .main-col .margin-content {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Left navigation rail styled as a small Win98 panel (no start menu/taskbar) */
+body.pt98-theme #left-menu .menu-container {
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
+  border-radius: 0 !important;
+  margin-top: var(--pt98-gap) !important;
+  padding: 4px !important;
+}
+
+body.pt98-theme #left-menu .menu-container.collapsed {
+  width: 52px !important;
+  height: auto !important;
+  max-height: calc(100vh - var(--header-height) - 16px) !important;
+  margin-left: 8px !important;
+}
+
+body.pt98-theme #left-menu .main-menu {
+  padding: 2px !important;
+}
+
+body.pt98-theme #left-menu .main-menu :is(.about, .menu-block, .toggle-menu-container) {
+  padding-block: 4px !important;
+  margin-block: 0 !important;
+  border-color: #808080 !important;
+}
+
+body.pt98-theme #left-menu :is(.toggle-menu-container, .about-top, .menu-block)::after {
+  margin: 5px 4px 0 !important;
+  background: linear-gradient(#808080 50%, white 50%) !important;
+}
+
+body.pt98-theme #left-menu .block-title {
+  color: #000080 !important;
+  font-size: 12px !important;
+}
+
+body.pt98-theme #left-menu .menu-container.collapsed .menu-link,
+body.pt98-theme #left-menu .menu-container.collapsed .more-info-btn,
+body.pt98-theme #left-menu .menu-container.collapsed .toggle-menu {
+  width: 36px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  justify-content: center !important;
+}
+
+body.pt98-theme #left-menu .menu-container.collapsed .menu-link my-global-icon,
+body.pt98-theme #left-menu .menu-container.collapsed .more-info-btn my-global-icon,
+body.pt98-theme #left-menu .menu-container.collapsed .toggle-menu my-global-icon {
+  margin: 0 !important;
+}
+
+body.pt98-theme .main-col.expanded {
+  --menu-width: 60px !important;
+}
+
+body.pt98-theme #left-menu .main-menu-wrapper,
+body.pt98-theme #left-menu .main-menu-scrollbar,
+body.pt98-theme #left-menu .main-menu,
+body.pt98-theme #left-menu .main-menu-block,
+body.pt98-theme #left-menu ul {
+  background: transparent !important;
+  color: #000 !important;
+}
+
+body.pt98-theme #left-menu .menu-link {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  margin: 3px 0 !important;
+  padding: 4px !important;
+  color: #000 !important;
+  background: var(--pt98-panel) !important;
+  box-shadow: var(--pt98-bevel-raised);
+  text-decoration: none !important;
+  font-size: 12px !important;
+}
+
+body.pt98-theme #left-menu .menu-link:is(:hover, :focus-visible) {
   background: #000080 !important;
   color: #fff !important;
 }
 
-body.pt98-theme my-video-miniature:hover .video-miniature-information a,
-body.pt98-theme .video-miniature:hover .video-miniature-information a {
+body.pt98-theme #left-menu .menu-link:hover my-global-icon,
+body.pt98-theme #left-menu .menu-link:hover svg {
   color: #fff !important;
 }
 
-/* Dropdown menus — Win98 popup menu style */
+body.pt98-theme #left-menu .menu-link.active:not(:hover, :focus-visible) {
+  box-shadow: var(--pt98-bevel-sunken);
+  background: var(--pt98-panel-light) !important;
+}
+
+body.pt98-theme #left-menu my-global-icon,
+body.pt98-theme #left-menu svg {
+  color: #000;
+}
+
+body.pt98-theme #left-menu .toggle-menu,
+body.pt98-theme #left-menu .more-info-btn {
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
+  padding: 4px !important;
+  margin: 4px 0 !important;
+}
+
+body.pt98-theme #left-menu .more-info-btn my-global-icon,
+body.pt98-theme #left-menu .toggle-menu my-global-icon {
+  color: #000 !important;
+}
+
+body.pt98-theme #left-menu .menu-overlay {
+  background: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ==========================================================================
+   Browse / home
+   ========================================================================== */
+
+body.pt98-theme my-horizontal-menu .list-overflow-parent {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 8px !important;
+}
+
+body.pt98-theme my-horizontal-menu ul {
+  display: flex !important;
+  gap: 2px;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.pt98-theme my-horizontal-menu .entry {
+  display: block;
+  padding: 4px 12px !important;
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+  box-shadow: var(--pt98-bevel-raised);
+  text-decoration: none !important;
+  font-size: 12px !important;
+  font-weight: 400;
+}
+
+body.pt98-theme my-horizontal-menu .entry.active {
+  background: var(--pt98-panel-light) !important;
+  box-shadow: var(--pt98-bevel-sunken);
+  font-weight: 700;
+}
+
+body.pt98-theme my-horizontal-menu .entry.active::after,
+body.pt98-theme my-horizontal-menu .entry.child-active::after {
+  display: none !important;
+}
+
+body.pt98-theme my-horizontal-menu .entry {
+  margin-inline-end: 0 !important;
+}
+
+body.pt98-theme my-video-filters-header .root {
+  min-height: 0 !important;
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
+  padding: 5px 8px !important;
+  margin-bottom: 4px !important;
+}
+
+body.pt98-theme my-video-filters-header .root > .d-flex.flex-wrap {
+  margin-bottom: 4px !important;
+}
+
+body.pt98-theme my-video-filters-header .scope-info,
+body.pt98-theme my-video-filters-header .filters-summary,
+body.pt98-theme my-video-filters-header .select-label {
+  color: #000 !important;
+}
+
+body.pt98-theme my-video-filters-header .filters-toggle,
+body.pt98-theme my-video-filters-header .filters-toggle * {
+  color: #0000ee !important;
+  font-size: 12px !important;
+}
+
+body.pt98-theme .filters-summary,
+body.pt98-theme my-video-filters-header .filters {
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+}
+
+body.pt98-theme .filters .section {
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+  padding: 4px 0;
+}
+
+body.pt98-theme .filters .section-title {
+  color: #000 !important;
+  font-weight: 700;
+}
+
+body.pt98-theme my-home-menu .margin-content {
+  margin-top: var(--pt98-gap) !important;
+  margin-bottom: 0 !important;
+  padding: 0 !important;
+}
+
+body.pt98-theme my-horizontal-menu .root.with-mb {
+  margin-bottom: 12px !important;
+}
+
+body.pt98-theme my-videos-list > .margin-content {
+  padding-top: 0 !important;
+  padding-bottom: 24px !important;
+}
+
+body.pt98-theme my-date-group-label:not(.date-displayed) {
+  display: none !important;
+}
+
+body.pt98-theme my-date-group-label.date-displayed {
+  display: block;
+  grid-column: 1 / -1;
+  margin: 2px 0 6px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 700;
+  text-shadow: 1px 1px 0 #000;
+}
+
+body.pt98-theme my-videos-list .videos {
+  gap: 14px !important;
+}
+
+body.pt98-theme my-videos-list .videos > .video-wrapper,
+body.pt98-theme my-videos-list .videos > .video-wrapper > my-video-miniature {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+body.pt98-theme .video-wrapper {
+  min-width: 0;
+}
+
+/* ==========================================================================
+   Video miniature as a Win98 window
+   ========================================================================== */
+
+body.pt98-theme my-video-miniature {
+  display: block;
+  height: 100%;
+  min-width: 0;
+}
+
+body.pt98-theme .video-miniature {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100%;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 3px 3px 5px !important;
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
+  border: 0 !important;
+}
+
+body.pt98-theme .video-miniature .video-info {
+  display: contents !important;
+}
+
+body.pt98-theme .video-miniature .video-name-container {
+  order: 0;
+  display: flex !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  min-height: 20px;
+  padding: 2px 4px 2px 21px !important;
+  background:
+    var(--pt98-video-icon) left 3px center no-repeat,
+    linear-gradient(90deg, #464646, #707070) !important;
+  color: #fff !important;
+}
+
+body.pt98-theme .video-miniature .video-name,
+body.pt98-theme .video-miniature .video-name a {
+  width: auto !important;
+  min-width: 0 !important;
+  flex: 1 1 auto;
+  display: block !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+  -webkit-line-clamp: unset !important;
+  color: #fff !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 16px;
+  text-decoration: none !important;
+  margin: 0 !important;
+}
+
+body.pt98-theme .video-miniature .video-actions {
+  position: static !important;
+  width: auto !important;
+  margin-left: 3px;
+  opacity: 1 !important;
+}
+
+body.pt98-theme .video-miniature .video-actions .peertube-button,
+body.pt98-theme .video-miniature .video-actions button {
+  min-height: 16px !important;
+  height: 16px !important;
+  width: 16px !important;
+  min-width: 16px !important;
+  padding: 0 !important;
+}
+
+body.pt98-theme .video-miniature:not(.display-as-row) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title title"
+    "thumb thumb"
+    "owner date";
+  align-items: center;
+  align-content: start;
+  column-gap: 4px;
+}
+
+body.pt98-theme .video-miniature:not(.display-as-row) .video-name-container {
+  grid-area: title;
+}
+
+body.pt98-theme .video-miniature:not(.display-as-row) .owner {
+  grid-area: owner;
+  min-width: 0 !important;
+  overflow: hidden;
+  padding: 4px 3px 0 !important;
+}
+
+body.pt98-theme .video-miniature:not(.display-as-row) .date-and-views {
+  grid-area: date;
+  justify-self: end;
+  flex-wrap: nowrap !important;
+  padding: 4px 3px 0 !important;
+}
+
+body.pt98-theme .video-miniature:not(.display-as-row) my-video-thumbnail {
+  grid-area: thumb;
+  order: 1;
+  position: relative !important;
+  display: block;
+  width: 100% !important;
+  height: 0 !important;
+  margin: 4px 0 0 !important;
+  padding-top: 56.25% !important;
+}
+
+body.pt98-theme .video-miniature my-video-thumbnail .video-thumbnail {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  top: 0 !important;
+  overflow: hidden !important;
+  background: #000 !important;
+  box-shadow: var(--pt98-bevel-sunken);
+}
+
+body.pt98-theme .video-miniature .video-thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.pt98-theme .video-miniature .duration-overlay {
+  background: #000 !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 3px !important;
+  font-family: Tahoma, sans-serif;
+  font-size: 10px !important;
+  line-height: 14px;
+}
+
+body.pt98-theme .video-miniature .play-overlay {
+  background: rgba(0, 0, 128, 0.45) !important;
+}
+
+body.pt98-theme .video-miniature .owner {
+  order: 2;
+  display: flex !important;
+  align-items: center;
+  gap: 4px;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 2px 3px 0 !important;
+  color: #000 !important;
+}
+
+body.pt98-theme .video-miniature .owner my-actor-avatar {
+  --co-avatar-size: 18px !important;
+  --co-font-size: 10px !important;
+  position: static !important;
+  display: block;
+  flex: 0 0 18px;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  margin: 0 !important;
+  top: auto !important;
+  left: auto !important;
+  border: 0 !important;
+  background: transparent !important;
+  overflow: hidden;
+}
+
+body.pt98-theme .video-miniature .owner my-actor-avatar a {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+}
+
+body.pt98-theme .video-miniature .owner my-actor-avatar img,
+body.pt98-theme .video-miniature .owner my-actor-avatar .avatar {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  object-fit: cover;
+  border: 1px solid #000;
+  box-shadow: none;
+}
+
+body.pt98-theme .video-miniature .owner-container {
+  margin-inline-start: 0 !important;
+  min-width: 0;
+}
+
+body.pt98-theme .video-miniature .owner-label,
+body.pt98-theme .video-miniature .owner-label a {
+  color: #000 !important;
+  font-size: 11px !important;
+  font-weight: 700;
+  text-decoration: none !important;
+}
+
+body.pt98-theme .video-miniature .date-and-views {
+  order: 3;
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0 !important;
+  padding: 2px 3px 0 !important;
+  color: #000 !important;
+  font-size: 10px !important;
+}
+
+body.pt98-theme .video-miniature .date-and-views *,
+body.pt98-theme .video-miniature .date-toggle,
+body.pt98-theme .video-miniature .views {
+  color: #000 !important;
+  font-size: 10px !important;
+}
+
+body.pt98-theme .video-miniature .date-and-views .badge {
+  font-size: 9px !important;
+  padding: 0 2px !important;
+  line-height: 12px;
+}
+
+body.pt98-theme my-video-miniature:is(:hover, :focus-within) .video-name-container {
+  background:
+    var(--pt98-video-icon) left 3px center no-repeat,
+    var(--pt98-title-gradient) !important;
+}
+
+body.pt98-theme .video-miniature .video-name a:hover {
+  text-decoration: underline !important;
+}
+
+/* Small recommended-video windows */
+body.pt98-theme .video-miniature.display-as-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 46%) minmax(0, 1fr) !important;
+  grid-template-areas:
+    "title title"
+    "thumb owner"
+    "thumb date";
+  align-items: start;
+  column-gap: 6px;
+  row-gap: 2px;
+  width: 100% !important;
+  height: auto !important;
+}
+
+body.pt98-theme .video-miniature.display-as-row .video-name-container {
+  grid-area: title !important;
+}
+
+body.pt98-theme .video-miniature.display-as-row my-video-thumbnail {
+  grid-area: thumb !important;
+  position: relative !important;
+  display: block;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  margin: 4px 0 2px !important;
+  padding-top: 0 !important;
+}
+
+body.pt98-theme .video-miniature.display-as-row .owner {
+  grid-area: owner !important;
+  align-self: start;
+  min-width: 0 !important;
+  padding: 4px 3px 0 !important;
+  margin: 0 !important;
+}
+
+body.pt98-theme .video-miniature.display-as-row .date-and-views {
+  grid-area: date !important;
+  align-self: start;
+  padding: 2px 3px 0 !important;
+  margin: 0 !important;
+}
+
+body.pt98-theme .video-miniature.display-as-row my-actor-avatar {
+  display: block !important;
+}
+
+/* ==========================================================================
+   Watch page: classic Media Player
+   ========================================================================== */
+
+body.pt98-theme my-video-watch {
+  display: block;
+  padding-top: var(--pt98-gap);
+}
+
+body.pt98-theme my-video-watch my-video-alert:empty {
+  display: none !important;
+}
+
+body.pt98-theme my-video-watch .margin-content.player-margin-content {
+  margin: 0 var(--pt98-gap) !important;
+  padding-top: 0 !important;
+}
+
+body.pt98-theme #video-wrapper {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 3px !important;
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
+}
+
+body.pt98-theme #video-wrapper::before {
+  content: "Media Player";
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 20px;
+  margin: 0 0 3px !important;
+  flex-shrink: 0;
+  padding: 3px 50px 3px 22px;
+  background:
+    var(--pt98-win-buttons) right 2px center / 44px 14px no-repeat,
+    var(--pt98-mp-icon) left 3px center / 16px 16px no-repeat,
+    var(--pt98-title-gradient) !important;
+  color: #fff !important;
+  font-family: "MS Sans Serif", Tahoma, Verdana, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.pt98-theme #videojs-wrapper {
+  height: auto !important;
+  max-height: none !important;
+  justify-content: flex-start !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  background: transparent !important;
+}
+
+body.pt98-theme #videojs-wrapper::before {
+  content: "File Edit Device Scale Help";
+  word-spacing: 12px;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 3px !important;
+  padding: 3px 8px;
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+  border-bottom: 1px solid #808080;
+  box-shadow: 0 1px 0 #fff;
+  font-family: "MS Sans Serif", Tahoma, Verdana, sans-serif;
+  font-size: 12px;
+  line-height: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* The transport and seek track occupy their own space below the picture. */
+body.pt98-theme #videojs-wrapper .video-js {
+  --pt98-controls: 54px;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  max-height: 64vh;
+  flex: none;
+  min-height: 0;
+  margin: 0 !important;
+  padding: 0 0 var(--pt98-controls) !important;
+  box-sizing: content-box !important;
+  background: var(--pt98-panel) !important;
+  border: 0 !important;
+  box-shadow: var(--pt98-bevel-sunken) !important;
+  font-family: "MS Sans Serif", Tahoma, Verdana, sans-serif !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js.vjs-fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  max-width: none !important;
+  height: 100vh !important;
+  max-height: none;
+  box-sizing: border-box !important;
+  min-height: 0 !important;
+  z-index: 9999;
+}
+
+/* PeerTube positions the video relatively. Use the same containing block
+   as the absolute poster so the control strip is deducted only once. */
+body.pt98-theme #video-wrapper #videojs-wrapper .video-js .vjs-tech,
+body.pt98-theme #videojs-wrapper .video-js > .vjs-poster {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: calc(100% - var(--pt98-controls)) !important;
+  background-color: #000 !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-poster img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-big-play-button {
+  min-width: 0 !important;
+  top: calc((100% - var(--pt98-controls)) / 2) !important;
+  left: 50% !important;
+  width: 48px !important;
+  height: 42px !important;
+  margin: -21px 0 0 -24px !important;
+  padding: 0 !important;
+  background: var(--pt98-panel) !important;
+  border: 0 !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
+  color: #000 !important;
+  opacity: 1 !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-big-play-button .vjs-icon-placeholder:before {
+  color: #000 !important;
+  font-size: 26px !important;
+  line-height: 42px !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-text-track-display {
+  bottom: var(--pt98-controls) !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: var(--pt98-controls) !important;
+  min-height: 0 !important;
+  padding: 24px 4px 3px !important;
+  box-sizing: border-box !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 2px !important;
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+  box-shadow:
+    inset 0 1px #fff,
+    inset 0 -1px #0a0a0a !important;
+  font-size: 12px !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar .vjs-progress-control {
+  position: absolute !important;
+  inset: 2px 6px auto !important;
+  width: auto !important;
+  height: 22px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar .vjs-progress-holder {
+  width: 100% !important;
+  height: 6px !important;
+  margin: 0 4px !important;
+  background: #fff !important;
+  box-shadow: var(--pt98-bevel-sunken) !important;
+  font-size: 12px !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar .vjs-progress-holder .vjs-load-progress {
+  background: #b8b8b8 !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar .vjs-slider .vjs-play-progress {
+  background: #000080 !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar .vjs-play-progress::before {
+  content: "" !important;
+  position: absolute !important;
+  right: -5px !important;
+  top: -5px !important;
+  transform: none !important;
+  width: 10px !important;
+  height: 16px !important;
+  opacity: 1 !important;
+  background: var(--pt98-panel) !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
+  border-radius: 0 !important;
+  font-family: inherit !important;
+  font-size: 0 !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar .vjs-play-progress .vjs-time-tooltip {
+  display: none !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar > button,
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar .vjs-button {
+  flex: 0 0 auto;
+  opacity: 1 !important;
+  width: 26px !important;
+  min-width: 26px !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+  border: 0 !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
+  font-family: inherit !important;
+  font-size: 11px !important;
+  cursor: default !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar > button:active,
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar .vjs-button:active {
+  box-shadow: var(--pt98-bevel-pressed) !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar > button .vjs-icon-placeholder,
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar > button .vjs-icon-placeholder::before {
+  color: #000 !important;
+  line-height: 22px !important;
+  font-size: 11px !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar .vjs-time-control {
+  flex: 0 0 auto;
+  height: 22px !important;
+  margin: 0 !important;
+  font-variant-numeric: tabular-nums;
+  width: auto !important;
+  min-width: 0 !important;
+  padding: 0 3px !important;
+  color: #000 !important;
+  font-size: 11px !important;
+  line-height: 22px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar .vjs-time-control span,
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar .vjs-time-control div {
+  color: #000 !important;
+  font-size: 11px !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar .vjs-current-time {
+  margin-inline-start: 4px !important;
+  padding-inline-start: 7px !important;
+  box-shadow: inset 1px 1px #808080, inset 0 -1px white;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar .vjs-duration {
+  margin-inline-start: -2px !important;
+  padding-inline-end: 7px !important;
+  box-shadow: inset 0 1px #808080, inset -1px -1px white;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar .vjs-time-divider {
+  min-width: 0 !important;
+  padding: 0 !important;
+  display: none !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar .vjs-peertube {
+  display: none !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar .vjs-volume-panel {
+  margin-inline-start: auto !important;
+  height: 22px !important;
+  min-width: 0 !important;
+  flex: 0 0 26px !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar .vjs-volume-control {
+  background: var(--pt98-panel) !important;
+  padding: 3px !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar .vjs-volume-bar {
+  background: #fff !important;
+  box-shadow: var(--pt98-bevel-sunken) !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-control-bar .vjs-volume-level {
+  background: #000080 !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-settings-dialog,
+body.pt98-theme #videojs-wrapper .video-js .vjs-modal-dialog {
+  background: rgba(0, 0, 0, 0.5) !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-settings-panel {
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
+  border: 0 !important;
+}
+
+body.pt98-theme #videojs-wrapper .video-js .vjs-settings-panel * {
+  color: #000;
+}
+
+/* PeerTube initially gives the play button no state class. */
+body.pt98-theme #videojs-wrapper .video-js.vjs-paused:not(.vjs-ended) .vjs-play-control .vjs-icon-placeholder,
+body.pt98-theme #videojs-wrapper .video-js.vjs-playing .vjs-play-control .vjs-icon-placeholder {
+  display: block !important;
+  width: 10px !important;
+  height: 12px !important;
+  margin: auto;
+  background: black !important;
+  mask: none !important;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+body.pt98-theme #videojs-wrapper .video-js.vjs-playing .vjs-play-control .vjs-icon-placeholder {
+  clip-path: none;
+  background: linear-gradient(to right, black 35%, transparent 35% 65%, black 65%) !important;
+}
+
+body.pt98-theme #videojs-wrapper .vjs-play-control .vjs-icon-placeholder::before {
+  content: none !important;
+}
+
+/* Watch page info panels */
+body.pt98-theme my-video-watch .video-bottom {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--pt98-gap);
+  margin: var(--pt98-gap) var(--pt98-gap) 0 !important;
+  padding: 0 !important;
+}
+
+body.pt98-theme my-video-watch .video-bottom > .video-info {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 3px 4px 10px !important;
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
+}
+
+body.pt98-theme my-video-watch .video-bottom > .video-info::before {
+  content: "Video Properties";
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 20px;
+  margin: 0 0 8px !important;
+  padding: 3px 50px 3px 22px;
+  background:
+    var(--pt98-win-buttons) right 2px center / 44px 14px no-repeat,
+    var(--pt98-video-icon) left 3px center / 14px 14px no-repeat,
+    var(--pt98-title-gradient) !important;
+  color: #fff !important;
+  font-family: "MS Sans Serif", Tahoma, Verdana, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.pt98-theme my-video-watch .video-bottom > .video-info > .video-info-first-row {
+  margin: 0 8px !important;
+}
+
+body.pt98-theme my-video-watch .video-bottom > .video-info > my-video-description {
+  display: block !important;
+  width: auto !important;
+  margin-inline: 8px !important;
+}
+
+body.pt98-theme my-video-watch .video-bottom > .video-info > my-video-attributes {
+  margin: 8px 8px !important;
+}
+
+body.pt98-theme my-video-watch .video-bottom > .video-info > my-video-comments {
+  display: block !important;
+  width: auto !important;
+  margin: 10px 8px 0 !important;
+}
+
+body.pt98-theme .video-info-first-row .flex-direction-column {
+  gap: 2px !important;
+  min-height: 0 !important;
+  justify-content: flex-start !important;
+}
+
+body.pt98-theme my-action-buttons .action-button {
+  min-width: 30px;
+  padding: 3px 7px;
+  text-transform: none;
+}
+
+body.pt98-theme my-action-buttons my-global-icon {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+body.pt98-theme .video-info-name {
+  min-height: 0 !important;
+  flex: none;
+  margin: 0 0 4px !important;
+  color: #000 !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  overflow-wrap: anywhere;
+}
+
+body.pt98-theme .video-info-first-row-bottom {
+  margin-top: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  gap: 6px 12px !important;
+  margin-bottom: 8px !important;
+}
+
+body.pt98-theme .video-info-first-row-bottom,
+body.pt98-theme .video-info-date-views {
+  color: #000 !important;
+  font-size: 11px !important;
+}
+
+body.pt98-theme .video-info-date-views {
+  flex: 1 1 auto;
+}
+
+body.pt98-theme .video-info-date-views *,
+body.pt98-theme .video-info-channel *,
+body.pt98-theme my-action-buttons * {
+  color: #000 !important;
+}
+
+body.pt98-theme my-action-buttons {
+  margin-inline-start: auto;
+}
+
+body.pt98-theme .video-info-channel {
+  align-items: center;
+  border-top: 1px solid #808080 !important;
+  box-shadow: inset 0 1px 0 #fff;
+  padding-top: 8px !important;
+  margin-top: 4px !important;
+}
+
+body.pt98-theme .video-info-channel my-actor-avatar.second-avatar {
+  --co-avatar-size: 16px !important;
+}
+
+body.pt98-theme .video-info-channel my-actor-avatar.channel {
+  --co-avatar-size: 28px !important;
+  --co-font-size: 16px !important;
+}
+
+body.pt98-theme .video-info-channel-left-links {
+  line-height: 1.35 !important;
+}
+
+body.pt98-theme my-video-description .video-info-description {
+  margin: 8px 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #000 !important;
+  font-size: 12px !important;
+}
+
+body.pt98-theme my-video-description .video-info-description-html {
+  padding: 6px 8px !important;
+  background: #fff !important;
+  box-shadow: var(--pt98-bevel-sunken) !important;
+}
+
+body.pt98-theme my-video-description .video-info-description-html:empty {
+  display: none !important;
+}
+
+body.pt98-theme .video-info-description * {
+  color: #000 !important;
+}
+
+body.pt98-theme my-video-attributes {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 4px 22px !important;
+  margin: 8px 0 !important;
+  padding: 6px 10px !important;
+  background: #fff !important;
+  color: #000 !important;
+  box-shadow: var(--pt98-bevel-sunken) !important;
+  font-size: 11px !important;
+}
+
+body.pt98-theme my-video-attributes .attribute {
+  display: flex !important;
+  gap: 4px;
+  align-items: baseline;
+  margin-bottom: 0 !important;
+  color: #000 !important;
+  font-size: 11px !important;
+}
+
+body.pt98-theme my-video-attributes .attribute-label {
+  color: #333 !important;
+  display: inline !important;
+  min-width: 0 !important;
+  width: auto !important;
+  padding-inline-end: 0 !important;
+  font-weight: 700;
+}
+
+body.pt98-theme my-video-attributes .attribute-value {
+  color: #000 !important;
+  text-decoration: none !important;
+}
+
+body.pt98-theme my-video-attributes a.attribute-value {
+  color: #0000ee !important;
+  text-decoration: underline !important;
+}
+
+body.pt98-theme my-video-comments {
+  border-top: 1px solid #808080 !important;
+  box-shadow: inset 0 1px 0 #fff;
+  margin-top: 10px !important;
+  padding-top: 10px !important;
+  color: #000 !important;
+}
+
+body.pt98-theme my-video-comments .title-block {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+body.pt98-theme my-video-comments .title-block h2 {
+  font-size: 14px !important;
+  font-weight: 700;
+  margin: 0 !important;
+}
+
+body.pt98-theme my-video-comments .title-block > .dropdown {
+  margin-inline-start: auto;
+}
+
+body.pt98-theme my-video-comments .title-block my-feed {
+  width: 14px !important;
+  height: 14px !important;
+  margin: 0 !important;
+}
+
+body.pt98-theme my-video-comments .title-block my-feed .feed {
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+body.pt98-theme my-video-comments .title-block my-feed my-global-icon {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+body.pt98-theme my-video-comment-add .help-tooltip-button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
+body.pt98-theme my-video-comment-add .help-tooltip-button my-global-icon {
+  width: 16px !important;
+  height: 16px !important;
+  color: #000 !important;
+}
+
+body.pt98-theme my-video-comment-add .comment-buttons button:empty,
+body.pt98-theme my-video-comment-add .comment-buttons button:disabled {
+  display: none !important;
+}
+
+body.pt98-theme my-video-comments * {
+  color: #000;
+}
+
+body.pt98-theme my-video-comments a,
+body.pt98-theme my-video-comments .link-primary {
+  color: #0000ee !important;
+}
+
+body.pt98-theme my-video-comments textarea {
+  background: #fff !important;
+}
+
+/* Recommended videos panel */
+body.pt98-theme my-recommended-videos {
+  flex: 0 0 400px;
+  max-width: 40%;
+  min-width: 260px;
+  padding: 3px !important;
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
+}
+
+body.pt98-theme my-recommended-videos .title-page-container {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  gap: 4px;
+  margin: 0 0 6px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  color: #000 !important;
+  box-shadow: none !important;
+}
+
+body.pt98-theme my-recommended-videos .title-page-container h2 {
+  display: block !important;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 20px;
+  margin: 0 !important;
+  padding: 3px 50px 3px 22px !important;
+  background:
+    var(--pt98-win-buttons) right 2px center / 44px 14px no-repeat,
+    var(--pt98-video-icon) left 3px center / 14px 14px no-repeat,
+    var(--pt98-title-gradient) !important;
+  color: #fff !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.pt98-theme my-recommended-videos .title-page-autoplay {
+  color: #000 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start !important;
+  gap: 5px;
+  margin: 0 !important;
+  padding: 1px 4px !important;
+}
+
+body.pt98-theme my-recommended-videos .title-page-autoplay span {
+  color: #000 !important;
+  font-size: 10px !important;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+body.pt98-theme my-recommended-videos .title-page-autoplay my-input-switch {
+  display: inline-flex !important;
+  align-items: center;
+}
+
+body.pt98-theme my-recommended-videos .title-page-autoplay my-input-switch label {
+  display: block !important;
+  position: relative;
+  width: 14px !important;
+  height: 14px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  text-indent: -9999px;
+  background: #fff !important;
+  box-shadow: var(--pt98-bevel-sunken) !important;
+  border: 0 !important;
+}
+
+body.pt98-theme my-recommended-videos .title-page-autoplay my-input-switch label::after {
+  display: none !important;
+}
+
+body.pt98-theme my-recommended-videos .title-page-autoplay my-input-switch input:checked + label {
+  background: #fff !important;
+}
+
+body.pt98-theme my-recommended-videos .title-page-autoplay my-input-switch input:checked + label::after {
+  content: "✓";
+  text-indent: 0;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  transform: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #000 !important;
+  font-size: 12px !important;
+  font-weight: 700;
+  line-height: 1;
+}
+
+body.pt98-theme my-recommended-videos my-video-miniature {
+  display: block;
+  margin-bottom: 0 !important;
+  height: auto;
+}
+
+/* A single inset list inside Other videos. Keep the title and thumbnail links. */
+body.pt98-theme my-recommended-videos .other-videos {
+  color: #000 !important;
+  background: white !important;
+  padding: 0 2px 2px;
+  box-shadow: var(--pt98-bevel-sunken);
+}
+
+body.pt98-theme my-recommended-videos .other-videos .title-page-container {
+  background: var(--pt98-panel) !important;
+  margin: 0 -2px 2px !important;
+  padding-bottom: 5px !important;
+  border-bottom: 1px solid #808080;
+}
+
+body.pt98-theme my-recommended-videos .video-miniature.display-as-row {
+  grid-template-columns: min(35%, 160px) minmax(0, 1fr) !important;
+  grid-template-areas:
+    "thumb title"
+    "thumb owner"
+    "thumb date";
+  grid-template-rows: auto auto 1fr;
+  padding: 6px !important;
+  border-bottom: 1px solid #ddd !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+
+body.pt98-theme my-recommended-videos .video-miniature.display-as-row .video-name-container {
+  padding: 1px 3px !important;
+  background: transparent !important;
+}
+
+body.pt98-theme my-recommended-videos .video-miniature.display-as-row .video-name a {
+  white-space: normal !important;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2 !important;
+  color: #000080 !important;
+  font-size: 12px !important;
+}
+
+body.pt98-theme my-recommended-videos my-video-miniature:is(:hover, :focus-within) .video-miniature.display-as-row .video-name-container {
+  background: #000080 !important;
+}
+
+body.pt98-theme my-recommended-videos my-video-miniature:is(:hover, :focus-within) .video-miniature.display-as-row .video-name a {
+  color: white !important;
+}
+
+body.pt98-theme .privacy-concerns {
+  position: static !important;
+  width: auto !important;
+  margin: var(--pt98-gap) !important;
+  padding: 6px 10px !important;
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+body.pt98-theme .privacy-concerns * {
+  color: #000 !important;
+}
+
+body.pt98-theme .privacy-concerns a {
+  color: #0000ee !important;
+  text-decoration: underline !important;
+}
+
+/* ==========================================================================
+   Login page
+   ========================================================================== */
+
+body.pt98-theme my-login {
+  display: block;
+  padding: var(--pt98-gap);
+}
+
+body.pt98-theme my-login .margin-content {
+  max-width: 820px;
+  margin: 0 auto 24px !important;
+  padding: 3px 4px 12px !important;
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
+}
+
+body.pt98-theme my-login .title-page {
+  margin: 0 0 10px !important;
+  padding: 3px 50px 3px 22px !important;
+  background:
+    var(--pt98-win-buttons) right 2px center / 44px 14px no-repeat,
+    var(--pt98-window-icon) left 3px center / 16px 16px no-repeat,
+    var(--pt98-title-gradient) !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 16px;
+}
+
+body.pt98-theme my-login my-alert {
+  display: block !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+}
+
+body.pt98-theme my-login my-alert .alert {
+  width: 100% !important;
+  background: #ffffe1 !important;
+  color: #000 !important;
+  box-shadow: var(--pt98-bevel-sunken) !important;
+  border: 0 !important;
+  margin: 0 !important;
+  padding: 8px 10px !important;
+}
+
+body.pt98-theme my-login .alert * {
+  color: #000 !important;
+}
+
+body.pt98-theme my-login .alert a {
+  color: #0000ee !important;
+  text-decoration: underline !important;
+  text-decoration-color: currentColor !important;
+}
+
+body.pt98-theme my-login .alert-heading {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+body.pt98-theme my-login .wrapper {
+  color: #000 !important;
+  gap: 12px;
+}
+
+body.pt98-theme my-login .login-form-and-externals,
+body.pt98-theme my-login .instance-information {
+  margin: 0 !important;
+  padding: 8px !important;
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+  box-shadow: var(--pt98-bevel-sunken) !important;
+  box-sizing: border-box;
+}
+
+body.pt98-theme my-login .form-group {
+  margin-bottom: 8px;
+}
+
+body.pt98-theme my-login label,
+body.pt98-theme my-login .instance-information * {
+  color: #000 !important;
+}
+
+body.pt98-theme my-login label {
+  font-size: 12px !important;
+  font-weight: 700;
+}
+
+body.pt98-theme my-login .input-group .btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 30px !important;
+  min-width: 30px !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  padding: 0 !important;
+}
+
+body.pt98-theme my-login .additional-links {
+  margin: 12px 0 0 !important;
+}
+
+body.pt98-theme my-login .additional-links a,
+body.pt98-theme my-login .additional-links button {
+  display: inline-block !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 2px 4px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  color: #0000ee !important;
+  font: inherit !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  text-decoration: underline !important;
+  cursor: pointer !important;
+}
+
+body.pt98-theme my-login .instance-short-description {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+}
+
+body.pt98-theme my-login .accordion-item {
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+  border: 0 !important;
+}
+
+body.pt98-theme my-login .accordion-button {
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
+  font-size: 12px !important;
+  min-height: 24px;
+  padding: 3px 8px !important;
+}
+
+body.pt98-theme my-login .accordion-body {
+  background: #fff !important;
+  color: #000 !important;
+  box-shadow: var(--pt98-bevel-sunken) !important;
+  padding: 8px !important;
+}
+
+/* ==========================================================================
+   Menus, modals & overlays
+   ========================================================================== */
+
 body.pt98-theme .dropdown-menu {
   background: var(--pt98-panel) !important;
   border: 0 !important;
   border-radius: 0 !important;
-  box-shadow:
-    inset -1px -1px var(--pt98-panel-deep),
-    inset 1px 1px #fff,
-    inset -2px -2px var(--pt98-panel-dark),
-    inset 2px 2px var(--pt98-panel-light) !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
   padding: 2px !important;
 }
 
 body.pt98-theme .dropdown-menu .dropdown-item {
   border-radius: 0 !important;
-  font-family: "MS Sans Serif", Tahoma, sans-serif;
-  font-size: 13px !important;
-  padding: 3px 20px 3px 24px !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  padding: 3px 18px 3px 22px !important;
   color: #000 !important;
 }
 
@@ -338,58 +2069,96 @@ body.pt98-theme .dropdown-menu .dropdown-divider {
   margin: 2px 0;
 }
 
-/* Modal window chrome */
-body.pt98-theme .modal-content {
-  border-radius: 0 !important;
+body.pt98-theme .card,
+body.pt98-theme .modal-content,
+body.pt98-theme .notification,
+body.pt98-theme .comment,
+body.pt98-theme table,
+body.pt98-theme .table {
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
   border: 0 !important;
-  box-shadow:
-    inset -1px -1px var(--pt98-panel-deep),
-    inset 1px 1px #fff,
-    inset -2px -2px var(--pt98-panel-dark),
-    inset 2px 2px var(--pt98-panel-light) !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
+}
+
+body.pt98-theme .card,
+body.pt98-theme .notification {
+  padding: 8px;
 }
 
 body.pt98-theme .modal-header {
-  background: linear-gradient(90deg, var(--pt98-title-bg-start) 0%, var(--pt98-title-bg-end) 100%) !important;
+  background: var(--pt98-title-gradient) !important;
   color: #fff !important;
   border-radius: 0 !important;
   border-bottom: 0 !important;
   padding: 3px 4px !important;
 }
 
+body.pt98-theme .modal-header .modal-title,
+body.pt98-theme .modal-header * {
+  color: #fff !important;
+}
+
 body.pt98-theme .modal-header .btn-close {
-  filter: invert(1) !important;
+  filter: none !important;
   background: var(--pt98-panel) !important;
-  box-shadow:
-    inset -1px -1px var(--pt98-panel-deep),
-    inset 1px 1px #fff,
-    inset -2px -2px var(--pt98-panel-dark),
-    inset 2px 2px var(--pt98-panel-light) !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
   border-radius: 0 !important;
   opacity: 1 !important;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+}
+
+body.pt98-theme .modal-body {
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
 }
 
 body.pt98-theme .modal-footer {
   border-top: 1px solid var(--pt98-panel-dark) !important;
+  box-shadow: inset 0 1px 0 #fff;
   background: var(--pt98-panel) !important;
 }
 
-/* Win98 text selection */
-body.pt98-theme ::selection {
-  background: #000080;
-  color: #fff;
+body.pt98-theme .nav-tabs {
+  border-bottom: 1px solid var(--pt98-panel-dark);
 }
 
-/* Win98 progress bars */
+body.pt98-theme .nav-tabs .nav-link {
+  border: 0 !important;
+  color: #000 !important;
+  margin-right: 2px;
+  background: var(--pt98-panel) !important;
+  box-shadow: var(--pt98-bevel-raised);
+}
+
+body.pt98-theme .nav-tabs .nav-link.active {
+  background: var(--pt98-panel-light) !important;
+  box-shadow: var(--pt98-bevel-sunken);
+}
+
+body.pt98-theme .pagination .page-link {
+  border: 0 !important;
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+  box-shadow: var(--pt98-bevel-raised);
+}
+
+body.pt98-theme .pagination .page-item.active .page-link {
+  background: var(--pt98-panel-light) !important;
+  box-shadow: var(--pt98-bevel-sunken);
+}
+
+/* ==========================================================================
+   Misc Win98 details
+   ========================================================================== */
+
 body.pt98-theme .progress,
 body.pt98-theme progress {
   border-radius: 0 !important;
   background: var(--pt98-panel) !important;
-  box-shadow:
-    inset -1px -1px #fff,
-    inset 1px 1px var(--pt98-panel-dark),
-    inset -2px -2px var(--pt98-panel-light),
-    inset 2px 2px var(--pt98-panel-deep) !important;
+  box-shadow: var(--pt98-bevel-sunken) !important;
   height: 16px !important;
   padding: 2px;
 }
@@ -405,36 +2174,25 @@ body.pt98-theme .progress-bar {
   border-radius: 0 !important;
 }
 
-/* Win98 tooltips */
-body.pt98-theme .tooltip .tooltip-inner,
-body.pt98-theme ngb-tooltip-window .tooltip-inner {
+body.pt98-theme .tooltip .tooltip-inner {
   background: #ffffe1 !important;
   color: #000 !important;
   border: 1px solid #000 !important;
-  border-radius: 0 !important;
-  font-family: "MS Sans Serif", Tahoma, sans-serif;
+  font-family: inherit;
   font-size: 12px;
   padding: 2px 4px;
 }
 
-body.pt98-theme .tooltip .tooltip-arrow::before {
-  display: none;
-}
-
-/* Win98 fieldset */
 body.pt98-theme fieldset {
   border: 0 !important;
-  box-shadow:
-    inset -1px -1px #fff,
-    inset 1px 1px var(--pt98-panel-dark) !important;
+  box-shadow: var(--pt98-bevel-sunken) !important;
   padding: 8px;
 }
 
 body.pt98-theme legend {
-  font-weight: bold;
+  font-weight: 700;
 }
 
-/* Win98 hr divider */
 body.pt98-theme hr {
   border: 0;
   border-top: 1px solid var(--pt98-panel-dark);
@@ -442,47 +2200,42 @@ body.pt98-theme hr {
   margin: 4px 0;
 }
 
-/* Muted text */
 body.pt98-theme small,
-body.pt98-theme .small {
-  color: #555 !important;
+body.pt98-theme .small,
+body.pt98-theme [class*="text-muted"],
+body.pt98-theme .text-muted {
+  color: #000 !important;
 }
 
-/* Win98 focus — dotted outline, no browser default glow */
-body.pt98-theme :focus-visible {
-  outline: 1px dotted #000 !important;
-  outline-offset: 0 !important;
-  box-shadow: none !important;
+body.pt98-theme :is(.video-info-date-views, .date-and-views) .pt-badge {
+  background: #e6e6e6 !important;
+  box-shadow: inset 1px 1px #808080, inset -1px -1px white;
+  padding: 2px 5px;
+  color: black !important;
+  font-size: 11px !important;
 }
 
-/* Badges */
 body.pt98-theme .badge {
   border-radius: 0 !important;
-  font-family: "MS Sans Serif", Tahoma, sans-serif;
-  font-size: 11px !important;
+  font-family: inherit !important;
+  font-size: 10px !important;
   background: #000080 !important;
   color: #fff !important;
   padding: 1px 4px;
 }
 
-/* Alert variant accents */
-body.pt98-theme .alert-danger {
-  border-left: 3px solid #cc0000 !important;
+body.pt98-theme .alert {
+  background: var(--pt98-panel) !important;
+  color: #000 !important;
+  box-shadow: var(--pt98-bevel-raised) !important;
+  border: 0 !important;
 }
 
-body.pt98-theme .alert-success {
-  border-left: 3px solid #008000 !important;
-}
+body.pt98-theme .alert-danger { box-shadow: inset 3px 0 #cc0000, var(--pt98-bevel-raised) !important; }
+body.pt98-theme .alert-success { box-shadow: inset 3px 0 #008000, var(--pt98-bevel-raised) !important; }
+body.pt98-theme .alert-warning { box-shadow: inset 3px 0 #cc8800, var(--pt98-bevel-raised) !important; }
+body.pt98-theme .alert-info { box-shadow: inset 3px 0 #000080, var(--pt98-bevel-raised) !important; }
 
-body.pt98-theme .alert-warning {
-  border-left: 3px solid #cc8800 !important;
-}
-
-body.pt98-theme .alert-info {
-  border-left: 3px solid #000080 !important;
-}
-
-/* Win98 has no spinner — suppress and use wait cursor on loading states */
 body.pt98-theme .spinner-border,
 body.pt98-theme .spinner-grow {
   display: none !important;
@@ -491,4 +2244,74 @@ body.pt98-theme .spinner-grow {
 body.pt98-theme [aria-busy="true"],
 body.pt98-theme .loading {
   cursor: wait !important;
+}
+
+/* Keep the list beside the picture when there is room for both windows.
+   Leave theater mode, playlists and other watch layouts in PeerTube's flow. */
+@media (min-width: 1280px) {
+  body.pt98-theme my-video-watch > .root:not(.theater-enabled):has(> .player-margin-content > #video-wrapper):has(> .video-bottom > my-recommended-videos):not(:has(.player-widget-component .widget-root)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(340px, 24vw, 440px);
+    grid-template-rows: auto 1fr;
+    max-width: max(1280px, 128vh + 460px);
+    margin-inline: auto;
+    align-items: start;
+    gap: var(--pt98-gap);
+    padding-inline: var(--pt98-gap);
+
+    > .player-margin-content {
+      margin: 0 !important;
+      min-width: 0;
+    }
+
+    > .video-bottom {
+      display: contents;
+    }
+
+    my-recommended-videos {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      width: 100%;
+      max-width: none;
+      max-height: calc(100vh - var(--header-height) - 2 * var(--pt98-gap));
+      overflow: auto;
+    }
+
+    > my-privacy-concerns {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+@media (max-width: 1100px) {
+  body.pt98-theme my-video-watch .video-bottom {
+    flex-direction: column !important;
+  }
+
+  body.pt98-theme my-recommended-videos {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
+
+@media (max-width: 500px) {
+  body.pt98-theme my-header .root {
+    grid-template-rows: 32px 28px;
+    row-gap: 2px !important;
+  }
+
+  body.pt98-theme my-header .menu-button {
+    right: 0 !important;
+  }
+
+  body.pt98-theme my-header my-search-typeahead {
+    margin: 0 !important;
+    max-width: none;
+  }
+
+  body.pt98-theme {
+    --header-height: 94px;
+    --pt98-gap: 5px;
+  }
 }
