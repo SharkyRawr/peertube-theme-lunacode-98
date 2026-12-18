@@ -2,6 +2,8 @@
 
 Retro Windows 98 look-and-feel for PeerTube using [`98.css`](https://github.com/jdan/98.css).
 
+![PeerTube Theme LunaCode 98 screenshot](.github/screenshot.jpg)
+
 ## Notes
 
 - The stylesheet imports `98.css` from `https://unpkg.com/98.css`.
